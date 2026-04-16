@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{16034275-d78b-4b26-8b68-f9c104843c94}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="agt_contactid" select="1" icon="1" preview="1">
+        <row name="result" id="agt_linkedcontactid">
+          <cell name="agt_contactid" width="300" />
+          <cell name="agt_contactname" width="150" />
+          <cell name="agt_contactemail" width="150" />
+          <cell name="agt_invitationcode" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="agt_linkedcontact">
+          <attribute name="agt_linkedcontactid" />
+          <attribute name="agt_contactid" />
+          <attribute name="createdon" />
+          <order attribute="agt_contactid" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="agt_contactname" />
+          <attribute name="agt_contactemail" />
+          <attribute name="agt_invitationcode" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Linked Contacts" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

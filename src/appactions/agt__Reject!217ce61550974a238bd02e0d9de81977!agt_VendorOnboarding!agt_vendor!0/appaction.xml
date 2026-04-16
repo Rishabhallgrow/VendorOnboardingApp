@@ -1,0 +1,32 @@
+<appaction uniquename="agt__Reject!217ce61550974a238bd02e0d9de81977!agt_VendorOnboarding!agt_vendor!0">
+  <appmoduleid>
+    <uniquename>agt_VendorOnboarding</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Reject">
+    <label description="Reject" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>agt_vendor</logicalname>
+  </contextentity>
+  <contextvalue>agt_vendor</contextvalue>
+  <fonticon>Cancel</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Reject!217ce61550974a238bd02e0d9de81977</name>
+  <onclickeventjavascriptfunctionname>VendorCommands.rejectVendor</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>0be890b3-d121-f111-88b2-6045bdce1a8d</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100007.7500000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

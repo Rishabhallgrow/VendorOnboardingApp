@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="26c870e0-330b-f111-8407-6045bdce1aea">
+  <content>{"value":"{\"status\":\"enable\",\"selectedThemeId\":\"9fbe5118-b883-48b5-81d6-09a78fedb035\",\"version\":\"V2\"}"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>ThemeFeature</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>12f6e0e6-330b-f111-8407-6045bdce1a8d</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,38 @@
+<appaction uniquename="agt__CreateinFO!98b69ad9470c413ba59b6ba76faf078f!agt_VendorOnboarding!agt_vendorinvitation!0">
+  <appmoduleid>
+    <uniquename>agt_VendorOnboarding</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Create Vendor in F&amp;O">
+    <label description="Create Vendor in F&amp;O" languagecode="1033" />
+  </buttonlabeltext>
+  <buttontooltipdescription default="Creates Vendor Record in Dynamics 365 F&amp;O">
+    <label description="Creates Vendor Record in Dynamics 365 F&amp;O" languagecode="1033" />
+  </buttontooltipdescription>
+  <buttontooltiptitle default="Create Record in F&amp;O">
+    <label description="Create Record in F&amp;O" languagecode="1033" />
+  </buttontooltiptitle>
+  <context>1</context>
+  <contextentity>
+    <logicalname>agt_vendorinvitation</logicalname>
+  </contextentity>
+  <contextvalue>agt_vendorinvitation</contextvalue>
+  <fonticon>Dynamics365</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>CreateinFO!98b69ad9470c413ba59b6ba76faf078f</name>
+  <onclickeventjavascriptfunctionname>SimpleTrigger.showAlert</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>ff4e67c8-8a10-f111-8342-6045bdce1a8d</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100005.5000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

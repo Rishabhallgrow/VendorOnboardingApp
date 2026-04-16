@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="8b964107-f0eb-447f-8e01-5a68a7e40122">
+  <content>{"adx_websiteaccess_webrole":["107d81c8-a0c3-4dc3-8975-9b0e03e0244b"],"managecontentsnippets":true,"managesitemarkers":true,"manageweblinksets":true,"previewunpublishedentities":true}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Administrative permissions for Blank Template</name>
+  <powerpagecomponenttype>12</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

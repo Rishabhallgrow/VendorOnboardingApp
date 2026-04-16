@@ -1,0 +1,30 @@
+<powerpagecomponent powerpagecomponentid="88db2cd8-2269-4c44-a9b7-1c237797adba">
+  <content>{
+  "entityname": "Vendor Invitation Table",
+  "entitylogicalname": "agt_vendorinvitation",
+  "scope": 756150000,
+  "append": false,
+  "appendto": false,
+  "delete": true,
+  "read": true,
+  "create": true,
+  "write": true,
+  "parentrelationship": null,
+  "parententitypermission": null,
+  "contactrelationship": null,
+  "accountrelationship": null,
+  "childTablePermissions": [],
+  "adx_entitypermission_webrole": [
+    "107d81c8-a0c3-4dc3-8975-9b0e03e0244b"
+  ],
+  "permissionfetchxml": null
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Vendor Invitation Table</name>
+  <powerpagecomponenttype>18</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

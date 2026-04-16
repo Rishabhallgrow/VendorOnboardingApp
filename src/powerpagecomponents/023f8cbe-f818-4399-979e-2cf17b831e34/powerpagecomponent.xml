@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="023f8cbe-f818-4399-979e-2cf17b831e34">
+  <content>{"value":"false"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Header/ShowAllProfileNavigationLinks</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

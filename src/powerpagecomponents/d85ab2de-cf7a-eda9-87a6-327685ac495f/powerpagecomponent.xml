@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="d85ab2de-cf7a-eda9-87a6-327685ac495f">
+  <content>{
+  "filecontent": null,
+  "type": 756150000,
+  "display_name": "Site name",
+  "value": "Vendor Onboarding"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Site name</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>d8611306-cbdd-4500-90ad-28775d974a2d</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

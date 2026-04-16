@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="00b75be7-330b-f111-8407-6045bdce171d">
+  <content>{"description":"Determines if faceted search is used for this portal.","value":"True"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Search/FacetedView</name>
+  <powerpagecomponenttype>9</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>12f6e0e6-330b-f111-8407-6045bdce1a8d</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

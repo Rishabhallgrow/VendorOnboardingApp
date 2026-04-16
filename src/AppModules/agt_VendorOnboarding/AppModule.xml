@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<AppModule>
+  <UniqueName>agt_VendorOnboarding</UniqueName>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <WebResourceId>953b9fac-1e5e-e611-80d6-00155ded156f</WebResourceId>
+  <OptimizedFor></OptimizedFor>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <FormFactor>1</FormFactor>
+  <ClientType>4</ClientType>
+  <NavigationType>0</NavigationType>
+  <AppModuleComponents>
+    <AppModuleComponent type="1" schemaName="agt_linkedcontact" />
+    <AppModuleComponent type="1" schemaName="agt_vendor" />
+    <AppModuleComponent type="1" schemaName="agt_vendorinvitation" />
+    <AppModuleComponent type="26" id="{dd734d0d-e4e5-4294-b24f-1aa9204c1526}" />
+    <AppModuleComponent type="26" id="{d64e5848-7528-4ded-b3f8-324051b2bb45}" />
+    <AppModuleComponent type="26" id="{a5fdc049-680d-f111-8407-6045bdce1544}" />
+    <AppModuleComponent type="26" id="{7e67990e-690d-f111-8407-6045bdce1a8d}" />
+    <AppModuleComponent type="26" id="{2176fead-6f0d-f111-8407-6045bdce1a8d}" />
+    <AppModuleComponent type="26" id="{a09c81dc-6f0d-f111-8407-6045bdce1a8d}" />
+    <AppModuleComponent type="26" id="{16034275-d78b-4b26-8b68-f9c104843c94}" />
+    <AppModuleComponent type="62" schemaName="agt_VendorOnboarding" />
+  </AppModuleComponents>
+  <AppModuleRoleMaps>
+    <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
+    <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+  </AppModuleRoleMaps>
+  <LocalizedNames>
+    <LocalizedName description="Vendor Onboarding" languagecode="1033" />
+  </LocalizedNames>
+  <appelements>
+    <appelement uniquename="agt_agt_VendorOnboarding_canvasappid_agt_sendinvitation_e0cba">
+      <canvasappid>
+        <name>agt_sendinvitation_e0cba</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>agt_agt_VendorOnboarding_canvasappid_agt_sendinvitation_e0cba</name>
+    </appelement>
+    <appelement uniquename="agt_agt_VendorOnboarding_canvasappid_agt_vendoronboardingdefaultcommandlibrary_3aadf">
+      <canvasappid>
+        <name>agt_vendoronboardingdefaultcommandlibrary_3aadf</name>
+      </canvasappid>
+      <iscustomizable>1</iscustomizable>
+      <name>agt_agt_VendorOnboarding_canvasappid_agt_vendoronboardingdefaultcommandlibrary_3aadf</name>
+    </appelement>
+  </appelements>
+  <appsettings>
+    <appsetting settingdefinitionid.uniquename="AppChannel">
+      <iscustomizable>1</iscustomizable>
+      <value>1</value>
+    </appsetting>
+  </appsettings>
+</AppModule>

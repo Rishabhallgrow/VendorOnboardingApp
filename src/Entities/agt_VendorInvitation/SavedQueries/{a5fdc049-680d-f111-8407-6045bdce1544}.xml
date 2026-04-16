@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{a5fdc049-680d-f111-8407-6045bdce1544}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="agt_invitationid" select="1" icon="1" preview="1">
+        <row name="result" id="agt_vendorinvitationid">
+          <cell name="agt_invitationid" width="200" />
+          <cell name="agt_vendorno" width="110" />
+          <cell name="agt_vendorname" width="128" />
+          <cell name="agt_expirydate" width="119" />
+          <cell name="agt_invitationstatus" width="154" />
+          <cell name="agt_vendorlookup" width="136" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical">
+        <entity name="agt_vendorinvitation">
+          <attribute name="agt_invitationid" />
+          <attribute name="agt_vendorinvitationid" />
+          <attribute name="agt_vendorno" />
+          <attribute name="agt_vendorname" />
+          <attribute name="agt_vendorlookup" />
+          <attribute name="agt_invitationstatus" />
+          <attribute name="agt_expirydate" />
+          <order attribute="agt_invitationid" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Prospective Vendors" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

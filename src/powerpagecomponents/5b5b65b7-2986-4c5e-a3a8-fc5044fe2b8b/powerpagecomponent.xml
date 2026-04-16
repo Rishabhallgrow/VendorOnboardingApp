@@ -1,0 +1,30 @@
+<powerpagecomponent powerpagecomponentid="5b5b65b7-2986-4c5e-a3a8-fc5044fe2b8b">
+  <content>{
+  "entityname": "Linked Contacts Permission",
+  "entitylogicalname": "agt_linkedcontact",
+  "scope": 756150000,
+  "append": false,
+  "appendto": false,
+  "delete": true,
+  "read": true,
+  "create": true,
+  "write": true,
+  "parentrelationship": null,
+  "parententitypermission": null,
+  "contactrelationship": null,
+  "accountrelationship": null,
+  "childTablePermissions": [],
+  "adx_entitypermission_webrole": [
+    "107d81c8-a0c3-4dc3-8975-9b0e03e0244b"
+  ],
+  "permissionfetchxml": null
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Linked Contacts Permission</name>
+  <powerpagecomponenttype>18</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

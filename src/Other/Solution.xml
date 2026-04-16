@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.2.26035.165" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26035.165" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26035.00165">
+  <SolutionManifest>
+    <UniqueName>VendorOnboarding</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="Vendor Onboarding" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions />
+    <Version>1.0.0.2</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>AllgrowTech</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="AGT" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress xsi:nil="true"></EMailAddress>
+      <SupportingWebsiteUrl xsi:nil="true"></SupportingWebsiteUrl>
+      <CustomizationPrefix>agt</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>74750</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+        <Address>
+          <AddressNumber>2</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City xsi:nil="true"></City>
+          <County xsi:nil="true"></County>
+          <Country xsi:nil="true"></Country>
+          <Fax xsi:nil="true"></Fax>
+          <FreightTermsCode xsi:nil="true"></FreightTermsCode>
+          <ImportSequenceNumber xsi:nil="true"></ImportSequenceNumber>
+          <Latitude xsi:nil="true"></Latitude>
+          <Line1 xsi:nil="true"></Line1>
+          <Line2 xsi:nil="true"></Line2>
+          <Line3 xsi:nil="true"></Line3>
+          <Longitude xsi:nil="true"></Longitude>
+          <Name xsi:nil="true"></Name>
+          <PostalCode xsi:nil="true"></PostalCode>
+          <PostOfficeBox xsi:nil="true"></PostOfficeBox>
+          <PrimaryContactName xsi:nil="true"></PrimaryContactName>
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince xsi:nil="true"></StateOrProvince>
+          <Telephone1 xsi:nil="true"></Telephone1>
+          <Telephone2 xsi:nil="true"></Telephone2>
+          <Telephone3 xsi:nil="true"></Telephone3>
+          <TimeZoneRuleVersionNumber xsi:nil="true"></TimeZoneRuleVersionNumber>
+          <UPSZone xsi:nil="true"></UPSZone>
+          <UTCOffset xsi:nil="true"></UTCOffset>
+          <UTCConversionTimeZoneCode xsi:nil="true"></UTCConversionTimeZoneCode>
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="1" schemaName="agt_linkedcontact" behavior="0" />
+      <RootComponent type="1" schemaName="agt_vendor" behavior="0" />
+      <RootComponent type="1" schemaName="agt_vendorinvitation" behavior="0" />
+      <RootComponent type="29" id="{3e9b942b-280e-f111-8407-6045bdce1a8d}" behavior="0" />
+      <RootComponent type="300" schemaName="agt_sendinvitation_e0cba" behavior="0" />
+      <RootComponent type="300" schemaName="agt_vendoronboardingdefaultcommandlibrary_3aadf" behavior="0" />
+      <RootComponent type="61" schemaName="agt_createrecordinfo" behavior="0" />
+      <RootComponent type="61" schemaName="agt_vendorCommands.js" behavior="0" />
+      <RootComponent type="62" schemaName="agt_VendorOnboarding" behavior="0" />
+      <RootComponent type="80" schemaName="agt_VendorOnboarding" behavior="0" />
+      <RootComponent type="9" schemaName="agt_vendorstatus" behavior="0" />
+    </RootComponents>
+    <MissingDependencies>
+      <MissingDependency>
+        <Required type="1" schemaName="powerpagecomponent" displayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVFileSearchEntity" id="{3b2966f6-330b-f111-8407-6045bdce1ac7}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="powerpagecomponent" displayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVTableSearchEntity" id="{73abdefb-330b-f111-8407-6045bdce1aea}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="name" displayName="Name" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVFileSearchAttribute" displayName="ppages_12f6e0e6-330b-f111-8407-6045bdce1a8d.powerpagecomponent.name" id.uniquename="ppages_12f6e0e6-330b-f111-8407-6045bdce1a8d.powerpagecomponent.name" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="name" displayName="Name" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVTableSearchAttribute" id="{75abdefb-330b-f111-8407-6045bdce1aea}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="searchcontent" displayName="Search Content" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVFileSearchAttribute" displayName="ppages_12f6e0e6-330b-f111-8407-6045bdce1a8d.powerpagecomponent.searchcontent" id.uniquename="ppages_12f6e0e6-330b-f111-8407-6045bdce1a8d.powerpagecomponent.searchcontent" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="searchcontent" displayName="Search Content" parentSchemaName="powerpagecomponent" parentDisplayName="Site Component" solution="PowerPages_CoreBase (1.1.2603.0)">
+          <package appName="Power Pages Core Package" version="1.1.2602.237">PowerPages_Core (1.1.2602.237)</package>
+        </Required>
+        <Dependent type="DVTableSearchAttribute" id="{77abdefb-330b-f111-8407-6045bdce1aea}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
+          <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
+        </Required>
+        <Dependent type="80" schemaName="agt_VendorOnboarding" displayName="Vendor Onboarding" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.16)" id.uniquename="AppChannel">
+          <package appName="PowerAppsAppFramework Package" version="1.0.0.25">PowerAppsAppFramework_Anchor (1.0.0.25)</package>
+        </Required>
+        <Dependent type="AppSetting" displayName="parentappmoduleid.uniquename=agt_VendorOnboarding,settingdefinitionid.uniquename=AppChannel" id.parentappmoduleid.uniquename="agt_VendorOnboarding" id.settingdefinitionid.uniquename="AppChannel" />
+      </MissingDependency>
+    </MissingDependencies>
+  </SolutionManifest>
+</ImportExportXml>

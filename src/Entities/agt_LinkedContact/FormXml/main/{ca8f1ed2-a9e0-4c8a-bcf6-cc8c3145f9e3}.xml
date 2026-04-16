@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{ca8f1ed2-a9e0-4c8a-bcf6-cc8c3145f9e3}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{cb2f545c-ca11-426a-8537-85f22acaacbf}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{e67fa291-3002-4de2-972d-07f4041662aa}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bd2a491b-79f9-4f35-816a-3e0e30f64a6f}">
+                        <labels>
+                          <label description="Contact ID" languagecode="1033" />
+                        </labels>
+                        <control id="agt_contactid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="agt_contactid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{41fcc1d6-bd02-4f5b-9de7-fb7188898eff}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{fc861a96-1de2-4abf-ad78-17e816af0dee}">
+                        <labels>
+                          <label description="Contact Name" languagecode="1033" />
+                        </labels>
+                        <control id="agt_contactname" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_contactname" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{415db09b-73ed-4fe9-998f-9ba6fce20310}">
+                        <labels>
+                          <label description="Contact Email" languagecode="1033" />
+                        </labels>
+                        <control id="agt_contactemail" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_contactemail" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8ce5cd66-0297-4d7b-a1c7-8da726caed3d}">
+                        <labels>
+                          <label description="Invitation Code" languagecode="1033" />
+                        </labels>
+                        <control id="agt_invitationcode" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_invitationcode" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

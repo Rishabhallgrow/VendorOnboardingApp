@@ -1,0 +1,19 @@
+<powerpagecomponent powerpagecomponentid="8553cc25-c06f-3dab-9817-bef4cc1fd21d">
+  <content>{
+  "filecontent": null,
+  "type": 756150000,
+  "display_name": "Logo URL",
+  "value": "/16.02.202618.46.53REC.png"
+}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Logo URL</name>
+  <powerpagecomponenttype>7</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <powerpagesitelanguageid>
+    <powerpagesitelanguageid>d8611306-cbdd-4500-90ad-28775d974a2d</powerpagesitelanguageid>
+  </powerpagesitelanguageid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{d64e5848-7528-4ded-b3f8-324051b2bb45}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="agt_vendorno" select="1" icon="1" preview="1">
+        <row name="result" id="agt_vendorid">
+          <cell name="agt_vendorno" width="300" />
+          <cell name="createdon" width="116" />
+          <cell name="agt_vendoremail" width="150" />
+          <cell name="agt_vendorstatus" width="135" />
+          <cell name="agt_vendortype" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="agt_vendor">
+          <attribute name="agt_vendorid" />
+          <attribute name="agt_vendorno" />
+          <attribute name="createdon" />
+          <attribute name="agt_vendoremail" />
+          <attribute name="agt_vendortype" />
+          <filter type="and">
+            <condition attribute="agt_vendorstatus" operator="eq" value="747500000" />
+          </filter>
+          <attribute name="createdon" />
+          <order attribute="createdon" descending="true" />
+          <attribute name="agt_vendorstatus" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Vendor Invitation" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

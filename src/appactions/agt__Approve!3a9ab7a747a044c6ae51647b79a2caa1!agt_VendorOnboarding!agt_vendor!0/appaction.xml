@@ -1,0 +1,32 @@
+<appaction uniquename="agt__Approve!3a9ab7a747a044c6ae51647b79a2caa1!agt_VendorOnboarding!agt_vendor!0">
+  <appmoduleid>
+    <uniquename>agt_VendorOnboarding</uniquename>
+  </appmoduleid>
+  <buttonlabeltext default="Approve">
+    <label description="Approve" languagecode="1033" />
+  </buttonlabeltext>
+  <context>1</context>
+  <contextentity>
+    <logicalname>agt_vendor</logicalname>
+  </contextentity>
+  <contextvalue>agt_vendor</contextvalue>
+  <fonticon>$clientsvg:Accept</fonticon>
+  <hidden>0</hidden>
+  <iscustomizable>1</iscustomizable>
+  <isdisabled>0</isdisabled>
+  <isgrouptitlehidden>0</isgrouptitlehidden>
+  <location>0</location>
+  <name>Approve!3a9ab7a747a044c6ae51647b79a2caa1</name>
+  <onclickeventjavascriptfunctionname>VendorCommands.approveVendor</onclickeventjavascriptfunctionname>
+  <onclickeventjavascriptparameters>[{"type":5}]</onclickeventjavascriptparameters>
+  <onclickeventjavascriptwebresourceid>
+    <webresourceid>0be890b3-d121-f111-88b2-6045bdce1a8d</webresourceid>
+  </onclickeventjavascriptwebresourceid>
+  <onclickeventtype>2</onclickeventtype>
+  <origin>0</origin>
+  <sequence>100100005.5000000000</sequence>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+  <type>0</type>
+  <visibilitytype>0</visibilitytype>
+</appaction>

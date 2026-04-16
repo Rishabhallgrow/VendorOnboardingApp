@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="bbabc4d4-800d-f111-8407-6045bdce1544">
+  <content>{"botschemaname":"cr02e_65412bb8-5a08-495a-b262-2ebb1bf472f8","configjson":"{\"skillConfigViewName\":\"Vendor Onboarding Site bot Answers\"}"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Bot Consumer</name>
+  <powerpagecomponenttype>27</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

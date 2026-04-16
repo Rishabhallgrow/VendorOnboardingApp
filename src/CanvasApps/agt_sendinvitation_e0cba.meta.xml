@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CanvasApp xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>agt_sendinvitation_e0cba</Name>
+  <AppVersion>2026-03-30T08:44:58Z</AppVersion>
+  <Status>Ready</Status>
+  <CreatedByClientVersion>3.26014.7.0</CreatedByClientVersion>
+  <MinClientVersion>3.26014.7.0</MinClientVersion>
+  <Tags>{"primaryDeviceWidth":"900","primaryDeviceHeight":"794","supportsPortrait":"true","supportsLandscape":"true","primaryFormFactor":"Tablet","showStatusBar":"false","publisherVersion":"3.26014.7","minimumRequiredApiVersion":"2.2.0","hasComponent":"false","hasUnlockedComponent":"false","isUnifiedRootApp":"false","sienaVersion":"20260220T061402Z-3.26014.7.0"}</Tags>
+  <IsCdsUpgraded>0</IsCdsUpgraded>
+  <GalleryItemId xsi:nil="true"></GalleryItemId>
+  <BackgroundColor>RGBA(0,176,240,1)</BackgroundColor>
+  <DisplayName>Send Invitation</DisplayName>
+  <Description>Send Invitation AGT Ameen 20-02-2026</Description>
+  <CommitMessage></CommitMessage>
+  <Publisher></Publisher>
+  <AuthorizationReferences>[]</AuthorizationReferences>
+  <ConnectionReferences>{"c801d244-9faf-4862-9f1d-dd46e51af915":{"id":"/providers/microsoft.powerapps/apis/shared_logicflows","displayName":"Logic flows","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1774/1.0.1774.4397/logicflows/icon.png","dataSources":["SendInvitationFlow"],"dependencies":["f7a47d90-24b6-49b9-bb0d-1321eab2b57e"],"dependents":[],"parameterHints":{"workflowName":{"value":"423e0f2c-58fb-4d62-8065-d32817880829"},"workflowEntityId":{"value":"3e9b942b-280e-f111-8407-6045bdce1a8d"},"workflowDisplayName":{"value":"Send Invitation Flow"},"f7a47d90-24b6-49b9-bb0d-1321eab2b57e":{"value":"shared_office365"}},"parameterHintsV2":{"workflowName":{"value":"423e0f2c-58fb-4d62-8065-d32817880829"},"workflowEntityId":{"value":"3e9b942b-280e-f111-8407-6045bdce1a8d"},"workflowDisplayName":{"value":"Send Invitation Flow"},"shared_office365":{"value":"f7a47d90-24b6-49b9-bb0d-1321eab2b57e"}},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard","actions":["Run"]},"f7a47d90-24b6-49b9-bb0d-1321eab2b57e":{"id":"/providers/microsoft.powerapps/apis/shared_office365","displayName":"Office 365 Outlook","iconUri":"https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/releases/v1.0.1788/1.0.1788.4548/office365/icon.png","dataSources":[],"dependencies":[],"dependents":["c801d244-9faf-4862-9f1d-dd46e51af915"],"parameterHints":{},"parameterHintsV2":{},"isOnPremiseConnection":false,"bypassConsent":false,"dataSets":{},"apiTier":"Standard"}}</ConnectionReferences>
+  <DatabaseReferences>{}</DatabaseReferences>
+  <AppComponents>[]</AppComponents>
+  <AppComponentDependencies>[]</AppComponentDependencies>
+  <CanConsumeAppPass>1</CanConsumeAppPass>
+  <CanvasAppType>2</CanvasAppType>
+  <BypassConsent>0</BypassConsent>
+  <EmbeddedApp xsi:nil="true"></EmbeddedApp>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <CdsDependencies>{"cdsdependencies":[]}</CdsDependencies>
+  <IsCustomizable>1</IsCustomizable>
+  <BackgroundImageUri>/CanvasApps/agt_sendinvitation_e0cba_BackgroundImageUri</BackgroundImageUri>
+  <DocumentUri>/CanvasApps/agt_sendinvitation_e0cba_DocumentUri.msapp</DocumentUri>
+  <AdditionalUris>
+    <AdditionalUri>/CanvasApps/agt_sendinvitation_e0cba_AdditionalUris0_identity.json</AdditionalUri>
+  </AdditionalUris>
+</CanvasApp>

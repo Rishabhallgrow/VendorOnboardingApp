@@ -1,0 +1,291 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b357570f-0fef-442a-ba53-43577f46c5db}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{a48235ce-4fd5-4b2d-89a5-3bf7c9714096}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{f2fe8ea8-dad9-4fda-a6ed-60e86be13d40}" name="General" columns="1" celllabelposition="Left">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{c1a77566-cfb4-4fb9-bd7e-2bac06977e84}">
+                        <labels>
+                          <label description="Vendor Name" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendorno" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="agt_vendorno" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6b31a3fd-fc82-4266-9328-55dffa30173c}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Vendor Email" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendoremail" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_vendoremail" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell locklevel="0" id="{f7b9b226-253b-4ac9-9737-c066c7bbac92}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1e417744-9de1-4422-9c02-e7564e3658ee}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Vendor Group" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendorgroup" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_vendorgroup" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{db319a5f-517d-4eb5-a04e-b04346857063}" visible="false" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Address" id="097d5acf-a197-491c-ae70-7e3632b38d18" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{061de3af-7caa-4ff3-85ce-f5dbe563b215}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{be8bb097-4f93-422e-b720-de21749d16d8}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6b67b687-d2b1-440e-83b5-c1349871f1d2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Street" languagecode="1033" />
+                        </labels>
+                        <control id="agt_street" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_street" disabled="false" />
+                      </cell>
+                      <cell id="{77ebddb3-a902-4e43-912e-470cc1c5fd09}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="State" languagecode="1033" />
+                        </labels>
+                        <control id="agt_state" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_state" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6ac66978-3553-4f9b-99de-deab9ca81f94}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="City" languagecode="1033" />
+                        </labels>
+                        <control id="agt_city" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_city" disabled="false" />
+                      </cell>
+                      <cell id="{932a3bd7-a13e-45f2-9137-6870487c4af9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Zip" languagecode="1033" />
+                        </labels>
+                        <control id="agt_zip" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_zip" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4f20fb5f-0b54-4fd4-8be6-266dee93de22}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Country" languagecode="1033" />
+                        </labels>
+                        <control id="agt_country" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_country" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{cc48a95f-0f8f-409d-b4d2-39a8bf516e54}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Financial" id="5cda4690-7439-42c3-ad55-29b40fdf3ce0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Financial" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{e561586e-0290-47f9-9012-af4af7169e1c}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{f05efa61-a3e7-4894-aea5-a09d710fac1e}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9509059c-b2e8-49fc-a921-81797b7046d3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Currency" languagecode="1033" />
+                        </labels>
+                        <control id="agt_currency" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_currency" disabled="false" />
+                      </cell>
+                      <cell id="{e5668ac9-1d77-4ffb-8153-8ae505faa8fa}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Method of Payement" languagecode="1033" />
+                        </labels>
+                        <control id="agt_methodofpayement" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_methodofpayement" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d7e778aa-cd38-436f-a66d-5b473a7ca0bd}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Terms of Payment" languagecode="1033" />
+                        </labels>
+                        <control id="agt_termsofpayment" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_termsofpayment" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{54a5689a-55f7-4929-ac2d-6b50c3eab378}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Banking" id="70a6194b-d9f9-4871-b87e-755eca59b9e3" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Banking" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{35b3f9f6-0387-4086-8e5a-81a666647bc5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{8155291a-9306-47cc-ae6e-58a759b6a2d6}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{999b3125-32c3-472e-857a-87c3218f7b3e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account No." languagecode="1033" />
+                        </labels>
+                        <control id="agt_accountno" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_accountno" disabled="false" />
+                      </cell>
+                      <cell id="{cab0b7cf-5f76-4fbf-a259-16be0ad3bb28}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Bank Name" languagecode="1033" />
+                        </labels>
+                        <control id="agt_bankname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_bankname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a2a40dca-a1d1-443e-938a-1c7b614fad8d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Account Type" languagecode="1033" />
+                        </labels>
+                        <control id="agt_accounttype" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="agt_accounttype" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{38eb622c-d4c9-44d2-8c3c-6d7c1fe06507}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="Tax &amp; Compliance" id="e05ff4b6-1dcf-4998-9887-96f61020daf0" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Tax &amp; Compliance" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{43fa3e06-f6f9-466c-afab-8f0a8bf99bdf}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="1099 Vendor? (Yes/No)" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendoryesno" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="agt_vendoryesno" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{9ea37c47-ad81-4048-b42e-40506f2ae6b3}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{bfa17df5-e443-4d8b-9620-fe48cb3b925c}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{5b16ce51-8b9a-4c55-bc20-8273add79243}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{98ac5aa1-3e9d-4410-8fe1-1fc4f2573873}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{702203ad-3643-4bab-941f-385b2c793f46}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{f8af8e0c-5006-464e-a68b-d2869e80f669}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{62d686f4-ba95-4277-b688-94a0096642b7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{00a2dd68-c2a1-4813-a972-ddeab1ea196a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

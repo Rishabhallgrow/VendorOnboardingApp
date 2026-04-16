@@ -1,0 +1,16 @@
+<dvtablesearchattribute dvtablesearchattributeid="77abdefb-330b-f111-8407-6045bdce1aea">
+  <attribute>
+    <entityid.logicalname>powerpagecomponent</entityid.logicalname>
+    <logicalname>searchcontent</logicalname>
+  </attribute>
+  <dvtablesearchentity>
+    <dvtablesearchentityid>73abdefb-330b-f111-8407-6045bdce1aea</dvtablesearchentityid>
+  </dvtablesearchentity>
+  <isattributeenabledforvectorsearch>0</isattributeenabledforvectorsearch>
+  <iscustomizable>1</iscustomizable>
+  <isretrievable>1</isretrievable>
+  <issearchable>1</issearchable>
+  <name>12f6e0e6-330b-f111-8407-6045bdce1a8d.searchcontent</name>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvtablesearchattribute>

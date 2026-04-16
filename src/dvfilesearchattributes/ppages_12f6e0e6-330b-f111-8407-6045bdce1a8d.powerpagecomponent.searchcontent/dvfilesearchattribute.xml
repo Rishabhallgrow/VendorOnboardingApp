@@ -1,0 +1,16 @@
+<dvfilesearchattribute uniquename="ppages_12f6e0e6-330b-f111-8407-6045bdce1a8d.powerpagecomponent.searchcontent">
+  <attribute>
+    <entityid.logicalname>powerpagecomponent</entityid.logicalname>
+    <logicalname>searchcontent</logicalname>
+  </attribute>
+  <dvfilesearchentity>
+    <dvfilesearchentityid>3b2966f6-330b-f111-8407-6045bdce1ac7</dvfilesearchentityid>
+  </dvfilesearchentity>
+  <iscustomizable>1</iscustomizable>
+  <isfilterable>1</isfilterable>
+  <issearchable>1</issearchable>
+  <isvectorizable>0</isvectorizable>
+  <name>12f6e0e6-330b-f111-8407-6045bdce1a8d.searchcontent</name>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvfilesearchattribute>

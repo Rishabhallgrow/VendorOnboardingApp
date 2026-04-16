@@ -1,0 +1,10 @@
+var SimpleTrigger = SimpleTrigger || {};
+
+SimpleTrigger.showAlert = function (primaryControl) {
+
+    Xrm.Navigation.openAlertDialog({
+        title: "Notification",
+        text: "Triggered"
+    });
+
+};

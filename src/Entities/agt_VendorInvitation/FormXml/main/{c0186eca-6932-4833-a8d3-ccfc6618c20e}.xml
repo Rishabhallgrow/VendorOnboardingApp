@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c0186eca-6932-4833-a8d3-ccfc6618c20e}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{b7fe8daf-3e12-489c-8a3f-260c6c1f16ac}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{c08c2af2-47ba-4ece-9ff6-aaf7becf7fe4}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{cb0ea9b7-6b49-4234-93d9-e5cf8eff729f}">
+                        <labels>
+                          <label description="Invitation ID" languagecode="1033" />
+                        </labels>
+                        <control id="agt_invitationid" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="agt_invitationid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cead44d0-a289-41b3-ade5-0a3c12535d6b}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{baa2fe04-6585-4c99-9133-823488b296db}">
+                        <labels>
+                          <label description="Vendor Name" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendorname" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_vendorname" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8a1d03dd-1a01-4e33-8b0d-21d793cea58d}">
+                        <labels>
+                          <label description="Vendor No" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendorno" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_vendorno" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{593a7ac5-60eb-44ec-8534-9d18d046688d}">
+                        <labels>
+                          <label description="Vendor Email" languagecode="1033" />
+                        </labels>
+                        <control id="agt_vendoremail" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_vendoremail" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a8802069-839c-4f3d-874e-db6fcec71656}">
+                        <labels>
+                          <label description="Invitation Code" languagecode="1033" />
+                        </labels>
+                        <control id="agt_invitationcode" classid="{4273edbd-ac1d-40d3-9fb2-095c621b552d}" datafieldname="agt_invitationcode" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d0fedf81-5c5b-473f-99cc-568c7d3318c9}">
+                        <labels>
+                          <label description="Expiry Date" languagecode="1033" />
+                        </labels>
+                        <control id="agt_expirydate" classid="{5b773807-9fb2-42db-97c3-7a91eff8adff}" datafieldname="agt_expirydate" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{61675c39-fdd6-4016-8ca4-5be9609bd010}">
+                        <labels>
+                          <label description="Invitation Status" languagecode="1033" />
+                        </labels>
+                        <control id="agt_invitationstatus" classid="{3ef39988-22bb-4f0b-bbbe-64b5a3748aee}" datafieldname="agt_invitationstatus" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

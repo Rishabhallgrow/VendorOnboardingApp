@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{dd734d0d-e4e5-4294-b24f-1aa9204c1526}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="agt_invitationid" select="1" icon="1" preview="1">
+        <row name="result" id="agt_vendorinvitationid">
+          <cell name="agt_invitationid" width="300" />
+          <cell name="agt_vendorname" width="150" />
+          <cell name="agt_vendorno" width="150" />
+          <cell name="agt_vendoremail" width="150" />
+          <cell name="agt_invitationcode" width="150" />
+          <cell name="agt_expirydate" width="150" />
+          <cell name="agt_invitationstatus" width="150" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical" distinct="true">
+        <entity name="agt_vendorinvitation">
+          <attribute name="agt_vendorinvitationid" />
+          <attribute name="agt_invitationid" />
+          <attribute name="createdon" />
+          <order attribute="agt_invitationid" descending="false" />
+          <attribute name="agt_vendorname" />
+          <attribute name="agt_vendorno" />
+          <attribute name="agt_vendoremail" />
+          <attribute name="agt_invitationcode" />
+          <attribute name="agt_expirydate" />
+          <attribute name="agt_invitationstatus" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Vendors" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

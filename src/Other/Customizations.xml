@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26035.165" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26035.00165">
+  <Entities />
+  <Roles />
+  <Workflows />
+  <FieldSecurityProfiles />
+  <Templates />
+  <EntityMaps />
+  <EntityRelationships />
+  <OrganizationSettings />
+  <optionsets />
+  <WebResources />
+  <CustomControls />
+  <AppModuleSiteMaps />
+  <AppModules />
+  <EntityDataProviders />
+  <CanvasApps />
+  <connectionreferences>
+    <connectionreference connectionreferencelogicalname="agt_sharedoffice365_8a874">
+      <connectionreferencedisplayname>Office 365 Outlook VendorOnboarding-8a874</connectionreferencedisplayname>
+      <connectorid>/providers/Microsoft.PowerApps/apis/shared_office365</connectorid>
+      <iscustomizable>1</iscustomizable>
+      <promptingbehavior>0</promptingbehavior>
+      <statecode>0</statecode>
+      <statuscode>1</statuscode>
+    </connectionreference>
+  </connectionreferences>
+  <powerpagesite_dvfilesearchset>
+    <powerpagesite_dvfilesearch dvfilesearchid.dvfilesearchid="71c46cf6-330b-f111-8407-6045bdce171d" powerpagesiteid.powerpagesiteid="12f6e0e6-330b-f111-8407-6045bdce1a8d">
+      <iscustomizable>1</iscustomizable>
+    </powerpagesite_dvfilesearch>
+  </powerpagesite_dvfilesearchset>
+  <powerpagesite_dvtablesearchset>
+    <powerpagesite_dvtablesearch dvtablesearchid.dvtablesearchid="71abdefb-330b-f111-8407-6045bdce1aea" powerpagesiteid.powerpagesiteid="12f6e0e6-330b-f111-8407-6045bdce1a8d">
+      <iscustomizable>1</iscustomizable>
+    </powerpagesite_dvtablesearch>
+  </powerpagesite_dvtablesearchset>
+  <Languages>
+    <Language>1033</Language>
+  </Languages>
+</ImportExportXml>

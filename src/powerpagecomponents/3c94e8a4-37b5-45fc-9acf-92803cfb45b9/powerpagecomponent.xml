@@ -1,0 +1,11 @@
+<powerpagecomponent powerpagecomponentid="3c94e8a4-37b5-45fc-9acf-92803cfb45b9">
+  <content>{"disablepagevalidation":false,"displayimageonly":false,"displayorder":1,"displaypagechildlinks":false,"openinnewwindow":false,"pageid":"9dfbdb48-f183-4c12-8c6a-df6d66e1cd62","publishingstateid":"7b262b3c-597b-47ad-9131-48cc4d09f3c2","robotsfollowlink":true,"weblinksetid":"3127305e-0c08-492d-ab05-05313dc8c47f"}</content>
+  <iscustomizable>1</iscustomizable>
+  <name>Profile</name>
+  <powerpagecomponenttype>5</powerpagecomponenttype>
+  <powerpagesiteid>
+    <powerpagesiteid>6eb51f49-ef0d-44aa-877e-1085fb5c86bc</powerpagesiteid>
+  </powerpagesiteid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</powerpagecomponent>

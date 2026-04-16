@@ -1,0 +1,20 @@
+<powerpagesites>
+  <powerpagesite powerpagesiteid="12f6e0e6-330b-f111-8407-6045bdce1a8d">
+    <content>{"defaultlanguage":"4c2539e7-330b-f111-8407-6045bdce1ac7","footerwebtemplateid":"9da959e1-330b-f111-8407-6045bdce171d","headerwebtemplateid":"ac6b90e6-330b-f111-8407-6045bdce1544","statecode":0,"statuscode":1,"website_language":1033}</content>
+    <datamodelversion>2.0</datamodelversion>
+    <iscustomizable>1</iscustomizable>
+    <name>Vendor Onboarding Site - site-VOnBoarding</name>
+    <primarydomainname>site-VOnBoarding.powerappsportals.com</primarydomainname>
+    <statecode>0</statecode>
+    <statuscode>1</statuscode>
+  </powerpagesite>
+  <powerpagesite powerpagesiteid="6eb51f49-ef0d-44aa-877e-1085fb5c86bc">
+    <content>{"defaultlanguage":"d8611306-cbdd-4500-90ad-28775d974a2d","footerwebtemplateid":"742a90a6-7b68-4dec-95f2-23476a164529","headerwebtemplateid":"9645479d-5d90-4868-911d-9bc4fac98815","website_language":1033,"defaultbotconsumerid":"bbabc4d4-800d-f111-8407-6045bdce1544"}</content>
+    <datamodelversion>2.0</datamodelversion>
+    <iscustomizable>1</iscustomizable>
+    <name>Vendor Onboarding Site - site-0x8lc</name>
+    <primarydomainname>site-0x8lc.powerappsportals.com</primarydomainname>
+    <statecode>0</statecode>
+    <statuscode>1</statuscode>
+  </powerpagesite>
+</powerpagesites>
