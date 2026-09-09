@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/customtheme.css?v=20260812-auth-visibility-v29">
+<section id="vendorAuthSignInStory" class="vendor-auth-story-panel vendor-auth-story-signin" aria-labelledby="vendorAuthSignInTitle">
+  <div class="vendor-auth-brand-row">
+    <span class="vendor-auth-logo-frame"><img src="/32bj-benefit-funds-logo.png" width="48" height="48" alt="Building Service 32BJ Benefit Funds"></span>
+    <span><strong>Vendor Onboarding</strong><small>Building Service 32BJ Benefit Funds</small></span>
+  </div>
+  <div class="vendor-auth-story-content">
+    <span class="vendor-auth-eyebrow">Secure vendor access</span>
+    <h1 id="vendorAuthSignInTitle">Welcome back to your vendor workspace.</h1>
+    <p>Sign in with your registered business email to continue your registration and review your latest status.</p>
+    <ul class="vendor-auth-benefits" aria-label="Account benefits">
+      <li><span aria-hidden="true">✓</span><div><strong>Continue where you stopped</strong><small>Return to your registration without starting over.</small></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Review your current status</strong><small>See the latest progress for your vendor account.</small></div></li>
+      <li><span aria-hidden="true">✓</span><div><strong>Protected account access</strong><small>Your password is handled by the secure sign-in service.</small></div></li>
+    </ul>
+  </div>
+  <div class="vendor-auth-story-footer">
+    <span>New to Vendor Onboarding?</span>
+    <a href="/Account/Login/Register?returnUrl=%2F">Create an account</a>
+  </div>
+</section>
+<script>
+  (function () {
+    function mountVendorAuthPage() {
+      var story = document.getElementById('vendorAuthSignInStory');
+      var formPanel = document.getElementById('ContentContainer_MainContent_MainContent_LocalLogin');
+      if (!story || !formPanel || story.closest('.vendor-auth-shell')) return;
+
+      document.body.classList.add('vendor-native-auth-page', 'vendor-native-signin-page');
+      formPanel.classList.add('vendor-auth-native-form');
+
+      var hostRow = formPanel.closest('.row') || formPanel.parentNode;
+      hostRow.classList.add('vendor-auth-host-row');
+      var shell = document.createElement('div');
+      shell.className = 'vendor-auth-shell vendor-auth-shell-signin';
+      hostRow.insertBefore(shell, hostRow.firstChild);
+      shell.appendChild(story);
+      shell.appendChild(formPanel);
+
+      Array.prototype.forEach.call(hostRow.children, function (child) {
+        if (child !== shell && !child.textContent.trim() && !child.querySelector('input, button, a, img')) {
+          child.classList.add('vendor-auth-empty-host');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountVendorAuthPage);
+    } else {
+      mountVendorAuthPage();
+    }
+  })();
+</script>

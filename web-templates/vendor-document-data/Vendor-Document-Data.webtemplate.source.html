@@ -1,0 +1,110 @@
+{%- comment -%}
+  AGTRP120826++ Signed-in Vendor document endpoint.
+  The browser sends the selected Vendor ID, email, and name. The server verifies that the exact
+  Vendor ID is linked to the signed-in Contact before returning Note data. Name is legacy fallback only.
+{%- endcomment -%}
+{%- assign requested_mode = request.params.mode | default: 'list' | strip -%}
+{%- assign requested_vendor_id = request.params.vendorId | default: '' | strip -%}
+{%- assign requested_vendor_email = request.params.vendorEmail | default: '' | strip -%}
+{%- assign requested_vendor_name = request.params.vendorName | default: '' | strip -%}
+{%- assign requested_note_id = request.params.id | default: '' | strip -%}
+{%- assign has_requested_vendor = false -%}
+{%- if requested_vendor_id != '' or requested_vendor_name != '' -%}
+  {%- assign has_requested_vendor = true -%}
+{%- endif -%}
+
+{%- if user == nil or has_requested_vendor == false -%}
+<section id="vendorDocumentDataResult" data-status="unauthorized"></section>
+{%- else -%}
+  {%- fetchxml matched_vendor -%}
+  <fetch top="1" mapping="logical">
+    <entity name="agt_vendor">
+      <attribute name="agt_vendorid"></attribute>
+      <attribute name="agt_vendorname"></attribute>
+      <attribute name="agt_vendoremail"></attribute>
+      <attribute name="agt_documentedit"></attribute>
+      <attribute name="modifiedon"></attribute>
+      <filter type="and">
+        <condition attribute="agt_portalcontact" operator="eq" value="{{ user.id }}"></condition>
+        {%- if requested_vendor_id != '' -%}
+        <condition attribute="agt_vendorid" operator="eq" value="{{ requested_vendor_id }}"></condition>
+        {%- else -%}
+        <condition attribute="agt_vendorname" operator="eq" value="{{ requested_vendor_name }}"></condition>
+          {%- if requested_vendor_email != '' -%}
+        <condition attribute="agt_vendoremail" operator="eq" value="{{ requested_vendor_email }}"></condition>
+          {%- endif -%}
+        {%- endif -%}
+      </filter>
+      <order attribute="modifiedon" descending="true"></order>
+    </entity>
+  </fetch>
+  {%- endfetchxml -%}
+  {%- assign selected_vendor = matched_vendor.results.entities | first -%}
+
+  {%- if selected_vendor == nil -%}
+<section id="vendorDocumentDataResult" data-status="vendor-not-found"></section>
+  {%- elsif requested_mode == 'file' and requested_note_id != '' -%}
+    {%- capture vendor_subject_prefix -%}{{ selected_vendor.agt_vendorname }}-{%- endcapture -%}
+    {%- capture vendor_email_prefix -%}Vendor Email: {{ selected_vendor.agt_vendoremail }}{%- endcapture -%}
+    {%- capture vendor_id_token -%}Vendor ID: {{ selected_vendor.agt_vendorid }}{%- endcapture -%}
+    {%- fetchxml selected_document -%}
+    <fetch top="1" mapping="logical">
+      <entity name="annotation">
+        <attribute name="annotationid"></attribute>
+        <attribute name="filename"></attribute>
+        <attribute name="mimetype"></attribute>
+        <attribute name="documentbody"></attribute>
+        <filter type="and">
+          <condition attribute="annotationid" operator="eq" value="{{ requested_note_id }}"></condition>
+          <condition attribute="objectid" operator="eq" value="{{ selected_vendor.agt_vendorid }}"></condition>
+          <filter type="or">
+            <condition attribute="subject" operator="begins-with" value="{{ vendor_subject_prefix }}"></condition>
+            <condition attribute="notetext" operator="begins-with" value="{{ vendor_email_prefix }}"></condition>
+            <condition attribute="notetext" operator="like" value="%{{ vendor_id_token }}%"></condition>
+          </filter>
+          <condition attribute="isdocument" operator="eq" value="1"></condition>
+        </filter>
+      </entity>
+    </fetch>
+    {%- endfetchxml -%}
+    {%- assign document_record = selected_document.results.entities | first -%}
+    {%- if document_record == nil -%}
+<section id="vendorDocumentDataResult" data-status="document-not-found"></section>
+    {%- else -%}
+<section id="vendorDocumentDataResult" data-status="ok" data-mode="file" data-vendor-name="{{ selected_vendor.agt_vendorname | escape }}" data-document-id="{{ document_record.annotationid | escape }}" data-file-name="{{ document_record.filename | escape }}" data-mime-type="{{ document_record.mimetype | escape }}"><textarea id="vendorDocumentBody">{{ document_record.documentbody }}</textarea></section>
+    {%- endif -%}
+  {%- else -%}
+    {%- capture vendor_subject_prefix -%}{{ selected_vendor.agt_vendorname }}-{%- endcapture -%}
+    {%- capture vendor_email_prefix -%}Vendor Email: {{ selected_vendor.agt_vendoremail }}{%- endcapture -%}
+    {%- capture vendor_id_token -%}Vendor ID: {{ selected_vendor.agt_vendorid }}{%- endcapture -%}
+    {%- fetchxml vendor_documents -%}
+    <fetch count="500" mapping="logical">
+      <entity name="annotation">
+        <attribute name="annotationid"></attribute>
+        <attribute name="subject"></attribute>
+        <attribute name="notetext"></attribute>
+        <attribute name="filename"></attribute>
+        <attribute name="mimetype"></attribute>
+        <attribute name="isdocument"></attribute>
+        <attribute name="createdon"></attribute>
+        <filter type="and">
+          <condition attribute="objectid" operator="eq" value="{{ selected_vendor.agt_vendorid }}"></condition>
+          <filter type="or">
+            <condition attribute="subject" operator="begins-with" value="{{ vendor_subject_prefix }}"></condition>
+            <condition attribute="notetext" operator="begins-with" value="{{ vendor_email_prefix }}"></condition>
+            <condition attribute="notetext" operator="like" value="%{{ vendor_id_token }}%"></condition>
+          </filter>
+          <condition attribute="isdocument" operator="eq" value="1"></condition>
+        </filter>
+        <order attribute="createdon" descending="true"></order>
+      </entity>
+    </fetch>
+    {%- endfetchxml -%}
+<section id="vendorDocumentDataResult" data-status="ok" data-mode="list" data-vendor-id="{{ selected_vendor.agt_vendorid | escape }}" data-vendor-name="{{ selected_vendor.agt_vendorname | escape }}" data-document-edit="{{ selected_vendor.agt_documentedit | escape }}">
+    {%- for document_record in vendor_documents.results.entities -%}
+  <i class="vendor-document-data-row" data-document-id="{{ document_record.annotationid | escape }}" data-subject="{{ document_record.subject | escape }}" data-note-text="{{ document_record.notetext | escape }}" data-file-name="{{ document_record.filename | escape }}" data-mime-type="{{ document_record.mimetype | escape }}" data-created-on="{{ document_record.createdon | date_to_iso8601 | escape }}"></i>
+    {%- endfor -%}
+</section>
+  {%- endif -%}
+{%- endif -%}
+{%- comment -%}AGTRP120826--{%- endcomment -%}

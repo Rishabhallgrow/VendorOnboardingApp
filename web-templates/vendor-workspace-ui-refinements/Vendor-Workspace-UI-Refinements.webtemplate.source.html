@@ -1,0 +1,1268 @@
+<!--
+  AGTRP040926++ Vendor Workspace UI Refinements
+
+  Presentation-only layer for the vendor workspace. It is included once from the Header
+  web template, so it reaches every page of the site (including the Vendor Registration
+  page that the dashboard loads inside its embedded iframe).
+
+  CASCADE NOTE. The Home page re-links customtheme.css inside its own page copy, which
+  renders after this template. Any rule here written at the same specificity as a theme
+  rule therefore loses, even with !important. Every workspace rule below is scoped under
+  #vendorDashboardRoot for that reason. Do not drop the prefix.
+
+  This template must never change behaviour. It only:
+    1. Strips the repeated workbench chrome (eyebrow, description, back button, tab pills)
+       and the two verbose access banners that the screenshots flagged.
+    2. Replaces those banners with three quiet states: a scrolling ribbon once everything
+       is uploaded and sitting with AP, nothing at all while AP has asked for changes and
+       upload is open, and a small lock glyph in the preview card once documents close.
+    3. Moves the document upload card above the library and preview grid.
+    4. Tightens the dead vertical space above and inside the workspace.
+    5. Applies one card treatment and one type scale across the documents workspace.
+    6. Keeps the dashboard hero honest: asks the app to re-read its own figures so the
+       onboarding percentage does not go stale, and relabels the primary button so it
+       stops saying Continue once registration reads 100 percent.
+
+  No existing script, form, field, request or validation is touched.
+-->
+<style id="vendorWorkspaceUiRefinements">
+  /* ---------- 1. Workbench header: drop the repeated chrome ---------- */
+
+  /* The heading block keeps the H1 that the dashboard script writes into and moves focus
+     to, so it stays in the DOM and is only taken out of the visual flow. */
+  #vendorDashboardRoot .vd2-workbench-heading {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+  }
+
+  /* The back button goes because the browser control and the left sidebar already cover
+     it. The tab pills go because the sidebar carries the same three destinations. */
+  #vendorDashboardRoot .vd2-workbench-back,
+  #vendorDashboardRoot .vd2-workbench-tabs,
+  #vendorDashboardRoot .vd2-workbench-tabs button,
+  #vendorDashboardRoot .vd2-workbench-tabs b {
+    display: none !important;
+  }
+
+  /* The header bar now carries the ribbon and nothing else, so it only exists while
+     document changes are enabled. Every other state collapses it away completely. */
+  #vendorDashboardRoot #vendorWorkbench .vd2-workbench-header {
+    display: none !important;
+  }
+
+  #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="submitted"] .vd2-workbench-header,
+  #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="changes"] .vd2-workbench-header {
+    display: flex !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+    padding: 8px 16px !important;
+  }
+
+  /* ---------- 2a. Scrolling ribbon (document changes enabled) ---------- */
+
+  #vendorDashboardRoot .vpx-ribbon {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 auto;
+    overflow: hidden;
+    padding: 5px 0;
+    border: 1px solid #bfe3cf;
+    border-radius: 8px;
+    background: #eefaf3;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  }
+
+  #vendorDashboardRoot .vpx-ribbon-track {
+    display: flex;
+    width: max-content;
+    gap: 0;
+    align-items: center;
+    animation: vpx-ribbon-scroll 34s linear infinite;
+  }
+
+  #vendorDashboardRoot .vpx-ribbon:hover .vpx-ribbon-track,
+  #vendorDashboardRoot .vpx-ribbon:focus-within .vpx-ribbon-track {
+    animation-play-state: paused;
+  }
+
+  #vendorDashboardRoot .vpx-ribbon-track span {
+    color: #15683f;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .012em;
+    white-space: nowrap;
+  }
+
+  /* A wide separator turns the repeat into a ticker rather than the same sentence
+     printed twice side by side on a wide screen. */
+  #vendorDashboardRoot .vpx-ribbon-track span::after {
+    content: "\2022";
+    padding: 0 130px;
+    color: #a4cfb8;
+  }
+
+  @keyframes vpx-ribbon-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #vendorDashboardRoot .vpx-ribbon-track {
+      animation: none !important;
+      justify-content: center;
+    }
+
+    #vendorDashboardRoot .vpx-ribbon-track span + span {
+      display: none;
+    }
+  }
+
+  /* ---------- 2b. Lock glyph (document changes disabled) ----------
+     A bare 14px glyph in the preview card header, nowhere else. */
+
+  #vendorDashboardRoot .vpx-lock {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+  }
+
+  #vendorDashboardRoot .vpx-lock svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="locked"] .vpx-lock {
+    display: inline-flex;
+  }
+
+  /* The preview head is space-between by default, which strands the glyph against the
+     far edge. Pushing only the title makes Download and the lock sit together on the
+     right, and keeps the lock right-aligned when Download is hidden. */
+  #vendorDashboardRoot .vd2-document-preview-head {
+    min-height: 0 !important;
+    gap: 12px !important;
+    justify-content: flex-start !important;
+    padding: 12px 16px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-head > div:first-child {
+    margin-right: auto !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library-head {
+    min-height: 0 !important;
+    padding: 12px 16px !important;
+  }
+
+  /* The verbose banners the screenshots marked. vendorDocumentAccessMessage stays in the
+     DOM because the dashboard script keeps writing its state classes there, and the
+     status strip above reads them. */
+  #vendorDashboardRoot #vendorDocumentAccessMessage {
+    display: none !important;
+  }
+
+  html.vendor-registration-embedded body #vendorEditAccessNotice {
+    display: none !important;
+  }
+
+  /* ---------- 2c. Onboarding status pill ----------
+     The vendor status column reads Active in this environment and Draft in the client
+     one, and to a vendor both mean the same thing: it is with AP. That wording is
+     swapped in and set as a pill. Every other status keeps its own label and gets the
+     neutral pill, so the card never shows a raw code on its own. */
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status] {
+    display: inline-flex !important;
+    justify-self: start !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 5px 12px 5px 10px !important;
+    border-radius: 999px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.005em !important;
+  }
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status]::before {
+    content: "" !important;
+    width: 6px !important;
+    height: 6px !important;
+    flex: 0 0 6px !important;
+    border-radius: 50% !important;
+  }
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status="submitted"] {
+    border: 1px solid #bfe3cf !important;
+    color: #15683f !important;
+    background: #eefaf3 !important;
+  }
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status="submitted"]::before {
+    background: #2f9e63 !important;
+  }
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status="other"] {
+    border: 1px solid #d8e2ec !important;
+    color: #37546f !important;
+    background: #f2f6fa !important;
+  }
+
+  #vendorDashboardRoot #vendorHeroStatus[data-vpx-status="other"]::before {
+    background: #7d94ab !important;
+  }
+
+  /* ---------- 3. Documents panel: upload above the library and preview grid ---------- */
+
+  #vendorDashboardRoot .vd2-documents-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 10px 14px 14px !important;
+  }
+
+  #vendorDashboardRoot .vd2-documents-panel > .vd2-document-upload {
+    order: -1 !important;
+    margin-top: 0 !important;
+    margin-bottom: 16px !important;
+  }
+
+  #vendorDashboardRoot .vd2-documents-panel > .vd2-document-manager-grid {
+    order: 0 !important;
+  }
+
+  /* ---------- 4. Remove the dead vertical space ---------- */
+
+  #mainContent.wrapper-body:has(.vd2-app),
+  .wrapper-body:has(.vd2-app) {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #vendorDashboardRoot .vd2-main {
+    padding: 14px 20px 16px !important;
+  }
+
+  #vendorDashboardRoot .vd2-sidebar {
+    padding: 14px 12px 18px !important;
+  }
+
+  /* ---------- 4b. One window, no page scroll ----------
+     The theme already pins the sidebar to the viewport with calc(100dvh - 74px), and
+     doubles that figure inside its own zoom: 0.8 block above 1440px. The content column
+     was left to grow instead, so the whole page scrolled and the registration form ran
+     far past the fold. The same maths is applied to the content column, and each panel
+     scrolls inside itself. Below 1120px the theme stacks the sidebar above the content,
+     so the lock is released there and the page scrolls normally again. */
+
+  /* The theme floors the body at 100vh, and at 125vh inside its zoom: 0.8 block. Both
+     are content-box floors that sit on top of the 74px header padding, so the page was
+     always taller than the window by roughly that padding no matter what the app did.
+     The app root now carries an explicit height, so the floor is not needed. Written
+     with the html prefix because the theme's own rule is re-linked after this one. */
+  html body:has(.vd2-app) {
+    min-height: 0 !important;
+  }
+
+  /* The studio leaves an empty layout row under the app; it added page height for
+     nothing and kept a scrollbar alive. */
+  body:has(.vd2-app) #vendorDashboardRoot ~ .row.sectionBlockLayout {
+    display: none !important;
+  }
+
+  #vendorDashboardRoot {
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #vendorDashboardRoot .vd2-sidebar {
+    position: static !important;
+    overflow-y: auto !important;
+  }
+
+  #vendorDashboardRoot .vd2-main {
+    height: calc(100dvh - 74px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain !important;
+  }
+
+  @media only screen and (max-width: 1120px) {
+    #vendorDashboardRoot {
+      min-height: calc(100dvh - 74px) !important;
+      overflow: visible !important;
+    }
+
+    #vendorDashboardRoot .vd2-sidebar {
+      overflow: visible !important;
+    }
+  }
+
+  @media only screen and (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+    #vendorDashboardRoot .vd2-main {
+      height: calc(125dvh - 74px) !important;
+    }
+  }
+
+  @media only screen and (max-width: 1120px) {
+    #vendorDashboardRoot .vd2-main {
+      height: auto !important;
+      overflow: visible !important;
+    }
+  }
+
+  /* The card fills the content column exactly, then the panel inside it takes whatever
+     is left. box-sizing is border-box across the workspace, so this leaves no overflow. */
+  #vendorDashboardRoot .vd2-workbench {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  #vendorDashboardRoot .vd2-workbench-content {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+
+  #vendorDashboardRoot .vd2-registration-panel,
+  #vendorDashboardRoot .vd2-documents-panel,
+  #vendorDashboardRoot .vd2-account-panel {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+  }
+
+  /* The dashboard script sets this iframe's height inline so it can grow to its content.
+     That stays untouched; the panel around it scrolls instead of the page. */
+  #vendorDashboardRoot .vd2-registration-panel iframe {
+    min-height: 0 !important;
+  }
+
+  @media only screen and (max-width: 1120px) {
+    #vendorDashboardRoot .vd2-workbench {
+      height: auto !important;
+      min-height: calc(100dvh - 160px) !important;
+    }
+
+    #vendorDashboardRoot .vd2-registration-panel,
+    #vendorDashboardRoot .vd2-documents-panel,
+    #vendorDashboardRoot .vd2-account-panel {
+      overflow: visible !important;
+    }
+  }
+
+  /* The account panel opened with a full-width identity banner repeating the name and
+     email already shown in the top bar and again in the Account details card below. */
+  #vendorDashboardRoot .vd2-account-hero {
+    display: none !important;
+  }
+
+  /* The theme forces display on these controls, which cancelled the hidden attribute the
+     dashboard sets on them. A locked vendor was still shown Remove document. */
+  #vendorDashboardRoot .vd2-document-preview-actions button[hidden],
+  #vendorDashboardRoot .vd2-document-preview-head > a[hidden],
+  #vendorDashboardRoot .vd2-document-library-head > button[hidden] {
+    display: none !important;
+  }
+
+  html.vendor-registration-embedded body .vendor-page-shell {
+    padding: 10px 14px 14px !important;
+  }
+
+  html.vendor-registration-embedded body .vendor-page-shell .vendor-form-card {
+    padding: 12px 18px 18px !important;
+  }
+
+  /* The counter row and the bar under it repeated what the numbered step buttons
+     already show, and between them they took a whole band across the top of the card.
+     Both go; the steps become the first thing in the card. The elements stay in the DOM
+     so the form script can keep writing to them. */
+  html.vendor-registration-embedded body .vendor-page-shell .vendor-progress-summary,
+  html.vendor-registration-embedded body .vendor-page-shell .progress-bar-top {
+    display: none !important;
+  }
+
+  html.vendor-registration-embedded body .vendor-page-shell .steps {
+    margin-top: 0 !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* ---------- 5. Finish pass on the documents workspace ----------
+     One card treatment, one type scale, and no decorative label above a heading that
+     already says the same thing. */
+
+  #vendorDashboardRoot .vd2-documents-panel .vd2-eyebrow {
+    display: none !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library,
+  #vendorDashboardRoot .vd2-document-preview,
+  #vendorDashboardRoot .vd2-document-upload {
+    border: 1px solid #e4e9ef !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(16, 40, 64, .04), 0 10px 26px rgba(16, 40, 64, .05) !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library-head,
+  #vendorDashboardRoot .vd2-document-preview-head {
+    border-bottom: 1px solid #eef2f6 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library-head h2,
+  #vendorDashboardRoot .vd2-document-preview-head h2,
+  #vendorDashboardRoot .vd2-document-upload h2 {
+    color: #0f1c2e !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.01em !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-upload {
+    padding: 16px 18px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-upload > div:first-child > p {
+    margin-top: 4px !important;
+    color: #6b7a8c !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+  }
+
+  /* Both columns run the full height of the panel, so the workspace reads as one
+     surface instead of two cards floating over an empty tail. */
+  #vendorDashboardRoot .vd2-workbench-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  #vendorDashboardRoot .vd2-documents-panel {
+    flex: 1 1 auto !important;
+  }
+
+  #vendorDashboardRoot .vd2-documents-panel > .vd2-document-manager-grid {
+    min-height: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library {
+    min-height: 0 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-list {
+    max-height: none !important;
+    padding: 6px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row {
+    min-height: 0 !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row-copy strong {
+    color: #16283c !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row-copy small {
+    color: #7b8a99 !important;
+    font-size: 10.5px !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row-copy strong {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row {
+    align-items: start !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row .vd2-document-row-action {
+    align-self: center !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row-action {
+    min-width: 0 !important;
+    min-height: 32px !important;
+    padding: 0 12px !important;
+    border-color: #dbe3ea !important;
+    border-radius: 8px !important;
+    color: #37607f !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row:hover .vd2-document-row-action,
+  #vendorDashboardRoot .vd2-document-row.is-selected .vd2-document-row-action {
+    border-color: #b7d2e2 !important;
+    color: #075f96 !important;
+  }
+
+  /* The preview card clips its own overflow, so once the stage was given a 520px floor
+     the card grew past its slot and the Remove bar at its foot was clipped away
+     entirely. The card now reserves room for header, stage and action bar together, and
+     the panel scrolls when the window is too short, so Remove is always rendered. */
+  #vendorDashboardRoot .vd2-document-preview {
+    min-height: 740px !important;
+  }
+
+  /* Download was sitting hard against the card edge next to the lock. */
+  #vendorDashboardRoot .vd2-document-preview-head {
+    gap: 14px !important;
+    padding: 12px 18px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-head > a {
+    padding: 0 16px !important;
+    white-space: nowrap !important;
+  }
+
+  /* The stage carried a 430px floor and the PDF frame a fixed 620px, which pushed the
+     preview card past the fold on its own. Both now take the height the card has. */
+  #vendorDashboardRoot .vd2-document-preview-stage {
+    min-height: 620px !important;
+    background: #f5f7fa !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-stage iframe {
+    height: 100% !important;
+    min-height: 620px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-stage img {
+    max-height: 100% !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-empty,
+  #vendorDashboardRoot .vd2-preview-empty {
+    min-height: 0 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-actions {
+    min-height: 0 !important;
+    padding: 10px 16px !important;
+    border-top: 1px solid #eef2f6 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-actions > span {
+    color: #7b8a99 !important;
+    font-size: 11px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-actions button {
+    min-height: 34px !important;
+    border-color: #e6dcdb !important;
+    border-radius: 8px !important;
+    color: #9b3a32 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-preview-head > a {
+    min-height: 34px !important;
+    border-color: #dbe3ea !important;
+    border-radius: 8px !important;
+    color: #37607f !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library-head > button {
+    width: 34px !important;
+    height: 34px !important;
+    border-color: #dbe3ea !important;
+    border-radius: 8px !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-library-head > button svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  /* The base theme stacks the workbench header below 1180px so the three tab pills get a
+     full row of their own. The pills are gone, so the bar stays a single row instead. */
+  @media only screen and (max-width: 1180px) {
+    #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="submitted"] .vd2-workbench-header,
+  #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="changes"] .vd2-workbench-header {
+      align-items: center !important;
+      flex-direction: row !important;
+    }
+  }
+
+  /* ---------- 6. The hidden attribute always wins, for these elements only ----------
+     Every rule above is scoped under #vendorDashboardRoot, which out-ranks the theme's
+     own [hidden] guards written at class specificity. Without this block a display rule
+     of ours resurrects a panel the dashboard script has hidden.
+
+     This list is deliberately explicit. A catch-all [hidden] here breaks the
+     registration frame: it is marked loading="lazy" and carries the hidden attribute
+     until its load event, and the theme keeps it in layout with display: block so the
+     lazy loader actually fetches it. Take that away and the frame never enters the
+     viewport, never loads, never fires load, and the spinner runs forever. */
+
+  #vendorDashboardRoot .vd2-dashboard-overview[hidden],
+  #vendorDashboardRoot .vd2-workbench[hidden],
+  #vendorDashboardRoot .vd2-workbench-panel[hidden],
+  #vendorDashboardRoot .vd2-documents-panel[hidden],
+  #vendorDashboardRoot .vd2-registration-panel[hidden],
+  #vendorDashboardRoot .vd2-account-panel[hidden],
+  #vendorDashboardRoot .vd2-document-upload[hidden],
+  #vendorDashboardRoot .vd2-document-preview-actions[hidden],
+  #vendorDashboardRoot .vd2-upload-queue[hidden],
+  #vendorDashboardRoot .vd2-iframe-loading[hidden] {
+    display: none !important;
+  }
+
+  /* Restated at higher specificity than anything above, so the frame keeps its place in
+     layout while it is still marked hidden and the lazy load can start immediately. */
+  #vendorDashboardRoot .vd2-registration-panel iframe[hidden],
+  #vendorDashboardRoot .vd2-registration-panel iframe {
+    display: block !important;
+  }
+
+  @media only screen and (max-width: 900px) {
+    #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="submitted"] .vd2-workbench-header,
+  #vendorDashboardRoot #vendorWorkbench[data-vpx-doc-state="changes"] .vd2-workbench-header {
+      padding: 7px 12px !important;
+    }
+
+    #vendorDashboardRoot .vpx-ribbon-track span {
+      font-size: 11px;
+    }
+
+    #vendorDashboardRoot .vd2-main {
+      padding: 12px 14px 18px !important;
+    }
+
+    #vendorDashboardRoot .vd2-documents-panel {
+      padding: 12px !important;
+    }
+  }
+</style>
+<script>
+  (function () {
+    'use strict';
+
+    var RIBBON_TEXT = {
+      submitted: 'Your details are submitted. Our team will review them and get back to you by email for any changes.',
+      changes: 'Your registration is open for edits. Please review your notifications and submit your changes.'
+    };
+    var LOCK_TITLE = 'Documents are locked. Contact support when a document change is required.';
+
+    function setRibbonText(state) {
+      var ribbon = document.getElementById('vendorWorkspaceRibbon');
+      if (!ribbon) return;
+
+      var text = RIBBON_TEXT[state];
+      if (!text) return;
+
+      var spans = ribbon.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        if (spans[i].textContent !== text) spans[i].textContent = text;
+      }
+    }
+
+    function buildRibbon() {
+      var ribbon = document.createElement('div');
+      ribbon.className = 'vpx-ribbon';
+      ribbon.id = 'vendorWorkspaceRibbon';
+      ribbon.setAttribute('role', 'status');
+      ribbon.setAttribute('aria-live', 'polite');
+
+      var track = document.createElement('div');
+      track.className = 'vpx-ribbon-track';
+
+      // Two copies keep the marquee loop seamless. The duplicate is decorative only.
+      var primary = document.createElement('span');
+      primary.textContent = RIBBON_TEXT.submitted;
+      var echo = document.createElement('span');
+      echo.textContent = RIBBON_TEXT.submitted;
+      echo.setAttribute('aria-hidden', 'true');
+
+      track.appendChild(primary);
+      track.appendChild(echo);
+      ribbon.appendChild(track);
+      return ribbon;
+    }
+
+    function buildLock() {
+      var lock = document.createElement('span');
+      lock.className = 'vpx-lock';
+      lock.id = 'vendorWorkspaceLockGlyph';
+      lock.setAttribute('title', LOCK_TITLE);
+      lock.setAttribute('aria-label', LOCK_TITLE);
+      lock.setAttribute('role', 'img');
+      lock.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"></rect><path d="M8.4 10.5V7.6a3.6 3.6 0 0 1 7.2 0v2.9"></path></svg>';
+      return lock;
+    }
+
+    function isTrue(value) {
+      if (value === true) return true;
+      value = String(value == null ? '' : value).trim().toLowerCase();
+      return value === 'true' || value === '1' || value === 'yes';
+    }
+
+    // ---- Live vendor flags ---------------------------------------------------------
+    // Two different flags, two different meanings:
+    //
+    //   documentupload  true  -> everything is uploaded, sitting with AP for review.
+    //                            This is the ribbon. Named cr985_documentupload in the
+    //                            client tenant, so it is matched by suffix rather than by
+    //                            a hardcoded publisher prefix.
+    //   documentedit    true  -> AP asked for changes, the profile is not complete and
+    //                            upload is open. Not submitted, so no ribbon, and no lock
+    //                            either because the vendor can act.
+    //   neither true          -> documents are closed. This is the lock glyph.
+    //
+    // The record is read whole so the upload column is found whatever its prefix.
+    // Nothing is ever written back.
+
+    var liveUpload = null;        // null until a read succeeds
+    var liveEdit = null;          // documentedit
+    var liveNeed = null;          // neededit
+    var liveFlagField = '';       // which column answered, for diagnostics
+    var refreshInFlight = false;
+    var refreshTimer = 0;
+
+    function vendorTable() {
+      var cfg = window.VendorPortalConfig;
+      var vendor = cfg && cfg.tables && cfg.tables.vendor;
+      return vendor && vendor.entitySet ? vendor : null;
+    }
+
+    function vendorRecordId() {
+      var el = document.getElementById('vendorServerIdentity');
+      return el ? String(el.getAttribute('data-vendor-id') || '').replace(/[{}]/g, '') : '';
+    }
+
+
+    // The dashboard builds the registration iframe once per page load, so a flag flipped
+    // by AP mid-session was invisible until the vendor pressed refresh. When either flag
+    // goes from a known false to true the form is reloaded so it re-reads its permissions
+    // straight away. Only that direction is acted on: a grant means the fields were
+    // locked, so there is no in-progress typing to lose. A revoke is deliberately left
+    // for the next natural load rather than wiping what the vendor is part way through.
+    function reloadRegistrationOnGrant(previousNeed, previousEdit) {
+      var granted = (previousNeed === false && liveNeed === true) || (previousEdit === false && liveEdit === true);
+      if (!granted) return;
+
+      // The dashboard decides whether to show the upload card from its own cached copy
+      // of the vendor row, and it only reloads that copy on its own events. Unlocking the
+      // record in Dataverse while the vendor sits on the Documents view therefore changed
+      // nothing on screen until a full page reload. Ask it to re-read, whichever view is
+      // open, so the upload card appears on its own.
+      requestVendorReload(true);
+
+      var frame = document.getElementById('vendorRegistrationFrame');
+      if (!frame || !frame.getAttribute('src')) return;
+
+      try {
+        frame.contentWindow.location.reload();
+      } catch (ignore) {
+        // If the reload is refused the next full page load still picks the flags up.
+      }
+    }
+
+    // The Power Pages Web API whitelists columns per table in site settings, so asking
+    // for the whole row is refused. Every request names its columns. The upload column
+    // is named differently per tenant, so its name is discovered once by trying the
+    // vendor table's own publisher prefix first, then the known names, and finally no
+    // upload column at all. Whichever answers is remembered for the session.
+    var uploadColumn = null;   // null = not discovered yet, '' = this tenant has none
+
+    function uploadColumnCandidates(vendor) {
+      var candidates = [];
+      var logical = String(vendor.logicalName || vendor.entitySet || '');
+      var underscore = logical.indexOf('_');
+      if (underscore > 0) candidates.push(logical.slice(0, underscore + 1) + 'documentupload');
+
+      ['agt_documentupload', 'cr985_documentupload'].forEach(function (name) {
+        if (candidates.indexOf(name) < 0) candidates.push(name);
+      });
+      return candidates;
+    }
+
+    function fetchVendorRow(vendor, id, extraColumn) {
+      var fields = [vendor.idField, vendor.needEditField, vendor.documentEditField];
+      if (extraColumn) fields.push(extraColumn);
+
+      var select = fields.filter(function (field) { return !!field; }).join(',');
+      var url = '/_api/' + vendor.entitySet + '(' + id + ')?$select=' + encodeURIComponent(select);
+
+      return fetch(url, {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'OData-Version': '4.0' }
+      }).then(function (response) {
+        return response.ok ? response.json() : null;
+      })['catch'](function () {
+        return null;
+      });
+    }
+
+    function applyVendorRow(vendor, record, column) {
+      var previousEdit = liveEdit;
+      var previousNeed = liveNeed;
+
+      if (column && record.hasOwnProperty(column)) {
+        liveUpload = isTrue(record[column]);
+        liveFlagField = column;
+      }
+      if (vendor.documentEditField && record.hasOwnProperty(vendor.documentEditField)) {
+        liveEdit = isTrue(record[vendor.documentEditField]);
+        if (!column) liveFlagField = vendor.documentEditField + ' (no upload column)';
+      }
+      if (vendor.needEditField && record.hasOwnProperty(vendor.needEditField)) {
+        liveNeed = isTrue(record[vendor.needEditField]);
+      }
+
+      reloadRegistrationOnGrant(previousNeed, previousEdit);
+    }
+
+    function refreshLiveFlag(onDone) {
+      var vendor = vendorTable();
+      var id = vendorRecordId();
+      if (!vendor || !id || refreshInFlight || !window.fetch) {
+        if (onDone) onDone();
+        return;
+      }
+      refreshInFlight = true;
+
+      // '' is always last and always valid, so the two edit flags are read even when no
+      // upload column exists.
+      var attempts = uploadColumn === null ? uploadColumnCandidates(vendor).concat(['']) : [uploadColumn];
+
+      function done() {
+        refreshInFlight = false;
+        if (onDone) onDone();
+      }
+
+      (function attempt(index) {
+        if (index >= attempts.length) {
+          done();
+          return;
+        }
+        fetchVendorRow(vendor, id, attempts[index]).then(function (record) {
+          if (!record) {
+            attempt(index + 1);
+            return;
+          }
+          if (uploadColumn === null) uploadColumn = attempts[index];
+          applyVendorRow(vendor, record, attempts[index]);
+          done();
+        });
+      })(0);
+    }
+
+    // Where no documentupload column exists yet, "closed for editing and files already
+    // attached" is the same statement the column would make, so it stands in. The real
+    // column takes over the moment the environment has one.
+    function uploadedDocumentCount() {
+      var el = document.getElementById('vendorWorkbenchDocumentCount');
+      var parsed = el ? parseInt(String(el.textContent).replace(/\D/g, ''), 10) : NaN;
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function hasSubmittedBefore() {
+      if (liveUpload === true) return true;
+      if (liveUpload === false) return false;
+      return uploadedDocumentCount() > 0;
+    }
+
+    function readState(source) {
+      var identity = document.getElementById('vendorServerIdentity');
+      if (!identity && !(source && (source.classList.contains('is-enabled') || source.classList.contains('is-locked')))) return '';
+
+      // Either edit flag on means the record is open for changes. A brand new vendor is
+      // created with documentEdit already true so the first document window is open, and
+      // nobody asked for anything yet, so the ribbon stays quiet until the vendor has
+      // submitted at least once. Only when both flags are off does the upload flag get
+      // to show the normal submitted confirmation.
+      if (liveNeed === true || liveEdit === true) return hasSubmittedBefore() ? 'changes' : '';
+      if (liveUpload === true) return 'submitted';
+      if (liveUpload !== null || liveEdit !== null || liveNeed !== null) return 'locked';
+
+      // Nothing read back yet. Fall back to the values rendered with the page.
+      var edit = null;
+      if (isTrue(identity ? identity.getAttribute('data-document-edit') : null)) edit = true;
+      else if (source && source.classList.contains('is-enabled')) edit = true;
+      else if (source && source.classList.contains('is-locked')) edit = false;
+
+      if (edit === true) return hasSubmittedBefore() ? 'changes' : '';
+      if (uploadedDocumentCount() > 0) return 'submitted';
+      return 'locked';
+    }
+
+    function start() {
+      var workbench = document.getElementById('vendorWorkbench');
+      if (!workbench || document.getElementById('vendorWorkspaceRibbon')) return;
+
+      var header = workbench.querySelector('.vd2-workbench-header');
+      if (header) header.appendChild(buildRibbon());
+
+      // The lock belongs to the preview card only, beside the Download control.
+      var previewHead = workbench.querySelector('.vd2-document-preview-head');
+      if (previewHead) previewHead.appendChild(buildLock());
+
+      var source = document.getElementById('vendorDocumentAccessMessage');
+
+      function paint() {
+        var state = readState(source);
+        workbench.setAttribute('data-vpx-doc-state', state);
+        workbench.setAttribute('data-vpx-doc-field', liveFlagField);
+        setRibbonText(state);
+
+        // The banner this replaced carried the reason documents were unavailable, and
+        // that reason is not always "locked" - it is often "finish the registration
+        // first". The dashboard still writes it, so the glyph borrows the wording rather
+        // than asserting a reason of its own.
+        var lock = document.getElementById('vendorWorkspaceLockGlyph');
+        if (!lock || !source) return;
+
+        var title = source.querySelector('strong');
+        var copy = source.querySelector('p');
+        var reason = [title ? title.textContent : '', copy ? copy.textContent : '']
+          .join(' ').replace(/\s+/g, ' ').trim();
+
+        lock.setAttribute('title', reason || LOCK_TITLE);
+        lock.setAttribute('aria-label', reason || LOCK_TITLE);
+      }
+
+      function recheck(delay) {
+        window.clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(function () {
+          refreshLiveFlag(paint);
+        }, delay || 0);
+      }
+
+      paint();
+      recheck(0);
+
+      // Anything the dashboard touches after an upload is a reason to re-read the flag
+      // straight away. The staggered follow-ups cover the gap between the upload
+      // request completing and the server-side write landing.
+      function onDashboardActivity() {
+        paint();
+        recheck(150);
+        window.setTimeout(function () { refreshLiveFlag(paint); }, 1500);
+        window.setTimeout(function () { refreshLiveFlag(paint); }, 4000);
+      }
+
+      if (window.MutationObserver) {
+        if (source) {
+          new MutationObserver(onDashboardActivity).observe(source, { attributes: true, attributeFilter: ['class'] });
+        }
+        var list = document.getElementById('vendorDocumentList');
+        if (list) new MutationObserver(onDashboardActivity).observe(list, { childList: true });
+        var count = document.getElementById('vendorWorkbenchDocumentCount');
+        if (count) new MutationObserver(onDashboardActivity).observe(count, { childList: true, characterData: true, subtree: true });
+      }
+
+      // A steady background read so a flag flipped in Dataverse by the review team shows
+      // up without the vendor reloading the page.
+      window.setInterval(function () {
+        if (document.visibilityState !== 'hidden') refreshLiveFlag(paint);
+      }, 10000);
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') recheck(0);
+      });
+    }
+
+    // Embedded registration only: the platform's private-site notice renders a second
+    // time inside the iframe, under the one the parent page already shows.
+    function hideDuplicateSiteNotice() {
+      if (!document.documentElement.classList.contains('vendor-registration-embedded')) return;
+      if (!document.body) return;
+
+      var needles = ['Only specific people can view this site', 'This site is private'];
+      var nodes = document.body.querySelectorAll('*');
+
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (el.closest('.vendor-page-shell')) continue;
+
+        var direct = '';
+        for (var n = 0; n < el.childNodes.length; n++) {
+          if (el.childNodes[n].nodeType === 3) direct += el.childNodes[n].textContent;
+        }
+
+        var match = false;
+        for (var k = 0; k < needles.length; k++) {
+          if (direct.indexOf(needles[k]) >= 0) match = true;
+        }
+        if (!match) continue;
+
+        // Collapse the whole bar, not just the text node that carries the wording.
+        var bar = el;
+        while (bar.parentElement && bar.parentElement !== document.body) bar = bar.parentElement;
+        if (bar.querySelector('.vendor-page-shell')) bar = el;
+        bar.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    // ---- Dashboard hero: live percentage and a truthful primary button --------------
+    // The dashboard already exposes a refresh path: it listens for a same-origin
+    // vendor-portal:vendor-saved message and reloads the vendor, which re-runs its own
+    // progress maths. The embedded registration form posts that on save. Everything else
+    // (a workspace upload, an AP-side change, coming back to the tab) left the ring
+    // stale, so the same message is posted on those occasions too. The percentage is
+    // never calculated here, only asked for.
+
+    var lastRefresh = 0;
+    var refreshDelay = 0;
+
+    function dashboardVisible() {
+      var overview = document.getElementById('vendorDashboardOverview');
+      return !!overview && !overview.hidden;
+    }
+
+    // force = true is for a real access change: it fires whichever view is open and
+    // ignores the throttle, because the vendor is waiting to be let in. The unforced
+    // path stays on the dashboard so a periodic re-read cannot disturb a selection or an
+    // upload in progress on the other views.
+    function requestVendorReload(force) {
+      var now = Date.now();
+      if (!force) {
+        if (!dashboardVisible() || now - lastRefresh < 8000) return;
+      }
+      lastRefresh = now;
+      try {
+        window.postMessage({ type: 'vendor-portal:vendor-saved', openDocuments: false }, window.location.origin);
+      } catch (ignore) {
+        // A blocked postMessage just leaves the last rendered figures in place.
+      }
+    }
+
+    function requestDashboardRefresh() {
+      requestVendorReload(false);
+    }
+
+    function queueDashboardRefresh() {
+      window.clearTimeout(refreshDelay);
+      refreshDelay = window.setTimeout(requestDashboardRefresh, 400);
+    }
+
+    // The button sits next to a ring that can read 100%, where "Continue" is wrong.
+    function updateHeroCta() {
+      var cta = document.querySelector('#vendorDashboardOverview .vd2-actions .vd2-primary');
+      var number = document.getElementById('vendorHeroProgressNumber');
+      if (!cta || !number) return;
+
+      var percent = parseInt(String(number.textContent).replace(/[^0-9]/g, ''), 10);
+      if (isNaN(percent)) return;
+
+      var label = percent >= 100 ? 'Review registration' : (percent > 0 ? 'Continue registration' : 'Start registration');
+      var first = cta.firstChild;
+
+      if (!first || first.nodeType !== 3) {
+        first = document.createTextNode('');
+        cta.insertBefore(first, cta.firstChild);
+      }
+      if (first.textContent.trim() !== label) first.textContent = label + ' ';
+
+      cta.setAttribute('aria-label', label);
+      cta.setAttribute('data-vpx-cta', percent >= 100 ? 'complete' : (percent > 0 ? 'partial' : 'new'));
+    }
+
+    // Status labels. Active here and Draft in the client tenant both mean the record is
+    // with the AP team, so the vendor is shown that instead of the raw table value. Any
+    // other status keeps its own wording. The table itself is never written to, and the
+    // original value stays on the element as a tooltip for support.
+    var STATUS_MEANS_SUBMITTED = ['active', 'draft'];
+    var SUBMITTED_LABEL = 'Submitted to AP team';
+    var statusWritten = {};
+
+    function decorateStatus(id, asPill) {
+      var el = document.getElementById(id);
+      if (!el) return;
+
+      var text = String(el.textContent || '').trim();
+      if (!text || text === 'Loading…' || text === statusWritten[id]) return;
+
+      var submitted = STATUS_MEANS_SUBMITTED.indexOf(text.toLowerCase()) >= 0;
+      var display = submitted ? SUBMITTED_LABEL : text;
+
+      el.setAttribute('title', text);
+      if (asPill) el.setAttribute('data-vpx-status', submitted ? 'submitted' : 'other');
+
+      statusWritten[id] = display;
+      if (el.textContent !== display) el.textContent = display;
+    }
+
+    function watchStatus(id, asPill) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      decorateStatus(id, asPill);
+      if (window.MutationObserver) {
+        new MutationObserver(function () { decorateStatus(id, asPill); })
+          .observe(el, { childList: true, characterData: true, subtree: true });
+      }
+    }
+
+    function watchHero() {
+      watchStatus('vendorHeroStatus', true);
+      watchStatus('vendorAccountStatus', false);
+
+      var overview = document.getElementById('vendorDashboardOverview');
+      var number = document.getElementById('vendorHeroProgressNumber');
+      if (!overview || !number) return;
+
+      updateHeroCta();
+
+      if (window.MutationObserver) {
+        new MutationObserver(updateHeroCta).observe(number, { childList: true, characterData: true, subtree: true });
+        // Returning to the dashboard from another view is a good moment to re-read.
+        new MutationObserver(function () {
+          if (dashboardVisible()) queueDashboardRefresh();
+        }).observe(overview, { attributes: true, attributeFilter: ['hidden'] });
+      }
+
+      window.setInterval(requestDashboardRefresh, 45000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') queueDashboardRefresh();
+      });
+    }
+
+    // Opening a section used to leave the reader wherever they had scrolled to, so
+    // clicking Account landed halfway down that panel. The content column and the panel
+    // itself are both returned to the top whenever the view changes.
+    function resetWorkspaceScroll() {
+      var main = document.getElementById('vendorWorkspaceMain');
+      if (main) main.scrollTop = 0;
+
+      var panels = document.querySelectorAll('#vendorWorkbench .vd2-workbench-panel, #vendorDashboardOverview');
+      for (var i = 0; i < panels.length; i++) {
+        if (!panels[i].hidden) panels[i].scrollTop = 0;
+      }
+
+      if (window.scrollY) window.scrollTo(0, 0);
+    }
+
+    // ---- Fit the workspace to the window -------------------------------------------
+    // The theme sizes the sidebar with calc(100dvh - 74px), which assumes the app starts
+    // directly under the 74px top bar. It does not when the platform's private-site
+    // notice is in flow above it, and that surplus is what pushed the page into
+    // scrolling. The offset is measured instead of assumed. The theme also applies
+    // zoom: 0.8 to the body above 1440px, so rendered pixels are converted back into the
+    // element's own coordinate space before being written.
+
+    var STACKED_BREAKPOINT = 1120;
+
+    function workspaceZoom() {
+      var value = parseFloat(window.getComputedStyle(document.body).zoom);
+      return !value || isNaN(value) || value <= 0 ? 1 : value;
+    }
+
+    function fitWorkspaceToWindow() {
+      var root = document.getElementById('vendorDashboardRoot');
+      var main = document.getElementById('vendorWorkspaceMain');
+      if (!root || !main) return;
+
+      var sidebar = root.querySelector('.vd2-sidebar');
+      var parts = [root, main, sidebar];
+
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i]) parts[i].style.removeProperty('height');
+      }
+
+      // Below this width the theme stacks the sidebar above the content and the page is
+      // meant to scroll, so nothing is pinned.
+      if (window.innerWidth <= STACKED_BREAKPOINT) return;
+
+      // One measurement, from the app root, shared by both columns. Measuring each
+      // column separately let the sticky sidebar shift between reads and left the two
+      // bottoms out of line.
+      var zoom = workspaceZoom();
+      var top = root.getBoundingClientRect().top + (window.pageYOffset || 0);
+      var height = Math.max(320, Math.floor((window.innerHeight - top) / zoom));
+
+      function apply(value) {
+        for (var k = 0; k < parts.length; k++) {
+          if (parts[k]) parts[k].style.setProperty('height', value + 'px', 'important');
+        }
+      }
+
+      apply(height);
+
+      // The theme's zoom is fractional, so the first pass can leave a few rendered
+      // pixels of page scroll behind. One correction settles it.
+      var overflow = document.documentElement.scrollHeight - window.innerHeight;
+      if (overflow > 0) apply(Math.max(320, height - Math.ceil(overflow / zoom)));
+    }
+
+    function watchWindowFit() {
+      fitWorkspaceToWindow();
+      window.setTimeout(fitWorkspaceToWindow, 200);
+      window.addEventListener('resize', fitWorkspaceToWindow);
+      window.addEventListener('orientationchange', fitWorkspaceToWindow);
+      // The private-site notice is removed for embedded views and can arrive late.
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(function () {
+          window.clearTimeout(fitWorkspaceToWindow.timer);
+          fitWorkspaceToWindow.timer = window.setTimeout(fitWorkspaceToWindow, 80);
+        }).observe(document.body, { childList: true });
+      }
+    }
+
+    function watchSectionOpen() {
+      var root = document.getElementById('vendorDashboardRoot');
+      if (!root) return;
+
+      function schedule() {
+        window.requestAnimationFrame(resetWorkspaceScroll);
+        // A second pass after the panel has rendered its content.
+        window.setTimeout(resetWorkspaceScroll, 120);
+      }
+
+      root.addEventListener('click', function (event) {
+        var trigger = event.target && event.target.closest ? event.target.closest('[data-vendor-workspace-view]') : null;
+        if (trigger) schedule();
+      }, true);
+
+      window.addEventListener('hashchange', schedule);
+      window.addEventListener('popstate', schedule);
+    }
+
+    function run() {
+      hideDuplicateSiteNotice();
+      start();
+      watchHero();
+      watchSectionOpen();
+      watchWindowFit();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
+<!-- AGTRP040926-- -->

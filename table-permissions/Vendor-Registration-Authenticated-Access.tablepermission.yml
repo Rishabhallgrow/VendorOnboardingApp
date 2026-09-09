@@ -1,0 +1,13 @@
+adx_append: true
+adx_appendto: true
+adx_contactrelationship: agt_contact_agt_vendor_portalcontact
+adx_create: true
+adx_delete: false
+adx_entitylogicalname: agt_vendor
+adx_entityname: Vendor Registration Authenticated Access
+adx_entitypermission_webrole:
+- 46b5be02-05ad-45e7-b9a9-4477a152ac7a
+adx_entitypermissionid: 1208193f-b5dd-4b08-9fff-2998aa4205d0
+adx_read: true
+adx_scope: 756150001
+adx_write: true

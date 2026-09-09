@@ -1,0 +1,16 @@
+<!-- Default studio template. Please do not modify -->
+<link rel="stylesheet" href="/customtheme.css?v=20260812-auth-visibility-v29">
+<div id="mainContent" class="wrapper-body" role="main">
+    {% assign page_partial_url = page.adx_partialurl | downcase %}
+    {% unless page_partial_url == '/' or page_partial_url == 'vendor-registration' %}
+    <section class="portal-page-intro" aria-labelledby="portal-page-title">
+      <div>
+        <p class="portal-page-eyebrow">32BJ vendor workspace</p>
+        <h1 id="portal-page-title">{{ page.title | default: page.adx_name | default: page.name | escape }}</h1>
+      </div>
+    </section>
+    {% endunless %}
+    <div class="page-copy">
+      {% editable page 'adx_copy' type: 'html', liquid: true %}
+    </div>
+</div>

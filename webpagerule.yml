@@ -1,0 +1,16 @@
+- adx_name: Restrict Read on Vendor Registration
+  adx_right: 2
+  adx_scope: 1
+  adx_webpageaccesscontrolrule_webrole:
+  - 46b5be02-05ad-45e7-b9a9-4477a152ac7a
+  adx_webpageaccesscontrolruleid: 2469200d-94e0-452f-b9dc-31e43acaf933
+  adx_webpageid: 9098d117-174d-4b25-acd4-28ff60e0cd13
+- adx_name: Grant Change to Administrators
+  adx_right: 1
+  adx_webpageaccesscontrolrule_webrole:
+  - 912abc4d-ee78-42e8-87ef-20f0330024c3
+  adx_webpageaccesscontrolruleid: 271209c3-44cc-449c-92b0-5ecbe86f9c2c
+  adx_webpageid: ce56e188-619c-4bbb-8c62-f42f4c607307
+- adx_name: Grant Change to Content
+  adx_right: 1
+  adx_webpageaccesscontrolruleid: 90b942da-726c-48c6-9184-973f15d78e47

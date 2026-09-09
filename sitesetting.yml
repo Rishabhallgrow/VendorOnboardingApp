@@ -1,0 +1,257 @@
+- adx_name: OnlineDomains
+  adx_sitesettingid: 06cff360-8656-4add-8f89-e3cec6e641a7
+  adx_value: sharepoint.com;microsoftonline.com
+- adx_description: 'AGTRP140826: enabled so the portal can (1) associate the signed-in Contact to agt_vendor.agt_portalcontact and (2) set the Contact display name from the verified vendor name. Power Pages rejects an @odata.bind/$ref association when the referenced table is not Web API enabled, which is what produced the SAVE-403 association failures.'
+  adx_name: Webapi/contact/enabled
+  adx_sitesettingid: 0b39e44b-7df2-42dc-a746-46294fa39ce1
+  adx_value: true
+- adx_description: Enabling this setting will show all customer activity on the portal timeline.
+  adx_name: CustomerSupport/DisplayAllUserActivitiesOnTimeline
+  adx_sitesettingid: 13723273-3f57-4283-b889-0097f571d0fe
+  adx_value: false
+- adx_description: 'Limits Contact Web API access to account identity fields used by vendor registration. AGTRP140826: firstname/lastname added because Contact fullname is a read-only calculated column - the display name can only be set by writing lastname. No credential, security, or business field is exposed.'
+  adx_name: Webapi/contact/fields
+  adx_sitesettingid: 189f1a79-6a37-4141-a89a-b7b5741bd21d
+  adx_value: contactid,emailaddress1,fullname,firstname,lastname
+- adx_description: Limits Vendor Invitation account mirroring to the required signup fields.
+  adx_name: Webapi/agt_vendorinvitation/fields
+  adx_sitesettingid: 1f8f0ee0-3004-402f-97b3-867522e9e361
+  adx_value: agt_vendorinvitationid,agt_invitationid,agt_invitationcode,agt_invitationstatus,agt_vendoremail,agt_vendorname,agt_vendorlookup
+- adx_description: Enables direct Power Pages Web API access to the Vendor table.
+  adx_name: Webapi/agt_vendor/enabled
+  adx_sitesettingid: 20eefafc-af2c-44df-940d-0d813afd7e40
+  adx_value: true
+- adx_name: Authentication/Registration/ExternalLoginEnabled
+  adx_sitesettingid: 2d04ec11-2d32-4982-8f79-6c44e05a94e6
+  adx_value: false
+- adx_description: Enables CAPTCHA on native open registration.
+  adx_name: Authentication/Registration/CaptchaEnabled
+  adx_sitesettingid: 2e66002f-7929-4d48-b6bb-7558b7cda49c
+  adx_value: true
+- adx_description: Disabled because the same-screen Account panel is read-only and must not update Contact business fields.
+  adx_name: Profile/Enabled
+  adx_sitesettingid: 2ff62cd4-724e-43b4-88a7-c25cc757a751
+  adx_value: false
+- adx_description: >-
+    A collection of search logical name filter options. Defining a value here will add dropdown filter options to site-wide search.
+
+
+    This value should be in the form of name/value pairs, with name and value separated by a colon, and pairs separated by a semicolon. For example: "Forums:adx_communityforum,adx_communityforumthread,adx_communityforumpost;Blogs:adx_blog,adx_blogpost,adx_blogpostcomment".
+  adx_name: search/filters
+  adx_sitesettingid: 301eb88e-a4a0-4cb6-8a33-42b259460ace
+- adx_description: Enables or disables Azure AD as an external identity provider. By default, it is set to true.
+  adx_name: Authentication/Registration/AzureADLoginEnabled
+  adx_sitesettingid: 301f49f9-f607-482b-b672-1fe7ceb5a2d5
+  adx_value: false
+- adx_name: Profile/ForceSignUp
+  adx_sitesettingid: 30ca97d7-6b49-4519-af1c-9ec45e2bda85
+  adx_value: False
+- adx_name: Forms/70537d86-e513-4e96-bfcc-be85ff13e6c9/EnableGenAIFormsAssistant
+  adx_sitesettingid: 3191afa8-7c32-4430-a288-a9dc723d3553
+  adx_value: true
+- adx_name: Header/ShowAllProfileNavigationLinks
+  adx_sitesettingid: 3536237f-c3a2-4492-9582-bb7f299d7d5a
+  adx_value: false
+- adx_description: 'The default number of unauthenticated login attempts from an IP address before the IP address is blocked for Authentication/LoginThrottling/IpAddressTimeoutTimeSpan if the attempts occur within Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan amount of time. Default: 5'
+  adx_name: Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress
+  adx_sitesettingid: 39db99b8-d045-4346-8076-d9208c6fe851
+  adx_value: 100
+- adx_description: Enables signup and login account data to be mirrored into Vendor Invitation.
+  adx_name: Webapi/agt_vendorinvitation/enabled
+  adx_sitesettingid: 3e4ca3ce-4d9c-43ed-97a0-157606a86582
+  adx_value: true
+- adx_description: Sets whether or not the portal can redirect the user to the profile page after successful sign-in. By default, it is set to true.
+  adx_name: Authentication/Registration/ProfileRedirectEnabled
+  adx_sitesettingid: 4a896bbe-05c2-4005-8a30-93c58c0b7142
+  adx_value: false
+- adx_description: 'Override query for site search, to apply additional weights and filters. @Query is the query text entered by a user. Lucene query syntax reference: http://lucene.apache.org/core/old_versioned_docs/versions/2_9_1/queryparsersyntax.html'
+  adx_name: search/query
+  adx_sitesettingid: 4bb9a6b3-2e38-4cd3-b556-dc9b5ec02bd2
+  adx_value: +(@Query) _title:(@Query) _logicalname:knowledgearticle~0.9^0.3 _logicalname:annotation~0.9^0.25 _logicalname:adx_webpage~0.9^0.2 -_logicalname:adx_webfile~0.9 adx_partialurl:(@Query) _logicalname:adx_blogpost~0.9^0.1 -_logicalname:adx_communityforumthread~0.9
+- adx_description: A true or false value. If set to true, the portal will display the terms and conditions of the site. Users must agree to the terms and conditions before they are considered authenticated and can use the site.
+  adx_name: Authentication/Registration/TermsAgreementEnabled
+  adx_sitesettingid: 4d62da2c-1f26-4ead-84f4-5fa5b1092c90
+  adx_value: false
+- adx_name: Authentication/OpenAuth/LinkedIn/ConsumerSecret
+  adx_sitesettingid: 4e215e7e-fb90-4e2f-8941-69e524532210
+- adx_name: Site/BootstrapV5Enabled
+  adx_sitesettingid: 52f9aa5e-b015-4bfd-b1c2-56c05c318ef3
+  adx_value: true
+- adx_description: Enables account lockout after failed local-password attempts.
+  adx_name: Authentication/Registration/TriggerLockoutOnFailedPassword
+  adx_sitesettingid: 5afc73b7-01cf-41f5-a1b5-39bc5604ad2f
+  adx_value: true
+- adx_description: Enables the native Power Pages local-account reset-password flow.
+  adx_name: Authentication/Registration/ResetPasswordEnabled
+  adx_sitesettingid: 65439dec-0816-4b62-9295-9aa941ecf352
+  adx_value: true
+- adx_name: HTTP/X-Frame-Options
+  adx_sitesettingid: 65b1a54c-f462-44af-afab-2aeeb316cbbb
+  adx_value: SAMEORIGIN
+- adx_description: Limits Note Web API access to attachment fields used by vendor registration.
+  adx_name: Webapi/annotation/fields
+  adx_sitesettingid: 674f382e-857a-4091-a70b-f4bb6273dd45
+  adx_value: annotationid,subject,notetext,filename,mimetype,documentbody,objectid,isdocument,createdon
+- adx_description: A true or false value. If set to true, the Last Successful Login field on the portal user’s contact will be updated with the date and time when they successfully signed in.
+  adx_name: Authentication/LoginTrackingEnabled
+  adx_sitesettingid: 6adb147d-bdae-41e3-9193-f2d1195e9afb
+  adx_value: true
+- adx_description: Limits reset-password delivery to confirmed Contact email addresses.
+  adx_name: Authentication/Registration/ResetPasswordRequiresConfirmedEmail
+  adx_sitesettingid: 6af5297b-741a-45d9-96dc-cbddf75a60c7
+  adx_value: true
+- adx_name: Authentication/OpenAuth/Facebook/AppSecret
+  adx_sitesettingid: 6eb0bae0-1c08-4d1b-86d7-8079729cf281
+- adx_name: Search/IndexQueryName
+  adx_sitesettingid: 73d6d550-d43f-407a-bc2b-3a26aa892bc6
+  adx_value: Portal Search
+- adx_name: Authentication/Registration/EmailConfirmationEnabled
+  adx_sitesettingid: 76ccacc2-d759-4ccc-abe5-30546de7edf7
+  adx_value: true
+- adx_description: Requires unique Contact email addresses for local portal accounts.
+  adx_name: Authentication/Registration/RequireUniqueEmail
+  adx_sitesettingid: 7c028f88-313d-4278-b77c-0d3df6553923
+  adx_value: true
+- adx_name: Forms/6c52404a-cb40-425d-ab61-7607c061d523/EnableGenAIFormsAssistant
+  adx_sitesettingid: 7c36bec0-e8ff-4f75-b0e4-75f0cc65e3d9
+  adx_value: true
+- adx_name: Authentication/Registration/OpenRegistrationEnabled
+  adx_sitesettingid: 7f4e8a71-e207-4a47-a7f2-f4f86d464cf2
+  adx_value: true
+- adx_description: 'The amount of time the IP address will have to wait if Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress occur within Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan amount of time. Default: 00:15:00 (15 mins)'
+  adx_name: Authentication/LoginThrottling/IpAddressTimeoutTimeSpan
+  adx_sitesettingid: 7f5edf68-bc2d-4077-9baf-36fc62e96b46
+  adx_value: 00:01:00
+- adx_description: Denies use of the portal to minors. By default, it is set to false.
+  adx_name: Authentication/Registration/DenyMinors
+  adx_sitesettingid: 7fbf8ada-48f4-4fca-a871-740abbead3a4
+  adx_value: false
+- adx_name: Authentication/Registration/Enabled
+  adx_sitesettingid: 81c64f09-018e-4284-908d-a626ae14f3bc
+  adx_value: true
+- adx_description: Minimum length for local portal-account passwords.
+  adx_name: Authentication/UserManager/PasswordValidator/RequiredLength
+  adx_sitesettingid: 8619a6e5-30ec-4844-8f3a-a9175d0309ed
+  adx_value: 10
+- adx_name: Authentication/OpenIdConnect/AzureAD/Caption
+  adx_sitesettingid: 8891a400-a290-f111-8077-7ced8daf50c2
+  adx_value: Microsoft Entra ID
+- adx_name: Authentication/OpenIdConnect/AzureAD/Caption
+  adx_sitesettingid: 8b9c1da8-db97-f111-8076-7ced8d218c68
+  adx_value: Microsoft Entra ID
+- adx_name: Authentication/OpenIdConnect/AzureAD/RebrandDisclaimerEnabled
+  adx_sitesettingid: 8c91a400-a290-f111-8077-7ced8daf50c2
+  adx_value: false
+- adx_description: 'The Prefix entered here will be used to filter Notes Text, allowing you to control notes exposed on the Portal ex: *WEB*'
+  adx_name: KnowledgeManagement/NotesFilter
+  adx_sitesettingid: 8f9966ed-e0d0-4dae-90ac-dc5e1182183f
+  adx_value: '*WEB*'
+- adx_name: Forms/7395332d-7b06-467b-98ec-a0cf6988c7d8/EnableGenAIFormsAssistant
+  adx_sitesettingid: 9042e016-166b-414d-9867-3ce68fa80d30
+  adx_value: true
+- adx_name: Authentication/Registration/LocalLoginEnabled
+  adx_sitesettingid: 933ad571-7605-43f5-87c6-32d7b8f6d06e
+  adx_value: true
+- adx_name: Authentication/Registration/LoginButtonAuthenticationType
+  adx_sitesettingid: 993debe9-4011-422a-8cb6-5a8372b0866c
+- adx_description: Allows local Power Pages users to sign in with the primary email stored on their Dataverse Contact.
+  adx_name: Authentication/Registration/LocalLoginByEmail
+  adx_sitesettingid: 9a85acfc-457c-4d9f-8247-27a8b66d3317
+  adx_value: true
+- adx_description: Set whether the footer web template is output cached.
+  adx_name: Footer/OutputCache/Enabled
+  adx_sitesettingid: 9af3b1a3-9234-41df-96ca-85fa32e46099
+  adx_value: True
+- adx_name: Search/IndexNotesAttachments
+  adx_sitesettingid: 9cc5fd2e-151b-4b53-95bd-aba4d59aa39e
+  adx_value: false
+- adx_name: Authentication/OpenIdConnect/AzureAD/RebrandDisclaimerEnabled
+  adx_sitesettingid: 9e9c1da8-db97-f111-8076-7ced8d218c68
+  adx_value: false
+- adx_description: Site setting that determines if the language code is included in the portal URL.
+  adx_name: MultiLanguage/DisplayLanguageCodeInURL
+  adx_sitesettingid: a1d27d98-59ca-420e-9d46-3103e91e2c48
+  adx_value: False
+- adx_description: 'The amount of time the Authentication/LoginThrottling/MaxInvaildAttemptsFromIPAddress are to be within before the IP address has to wait Authentication/LoginThrottling/IpAddressTimeoutTimeSpan. Default: 00:05:00 (5 mins)'
+  adx_name: Authentication/LoginThrottling/MaxAttemptsTimeLimitTimeSpan
+  adx_sitesettingid: b643b19b-fd1b-49c9-8efb-243ed4702d2b
+  adx_source: 0
+  adx_value: 00:00:40
+- adx_name: Search/Enabled
+  adx_sitesettingid: bcf02b88-739e-4041-bd94-7cc7d3d456c3
+  adx_value: true
+- adx_description: Set whether the header web template is output cached.
+  adx_name: Header/OutputCache/Enabled
+  adx_sitesettingid: bf3c597f-67da-4508-988a-04318de73961
+  adx_value: True
+- adx_name: Profile/ShowMarketingOptionsPanel
+  adx_sitesettingid: c1f91b79-3c71-4509-b845-bbe5bae272cc
+  adx_value: True
+- adx_name: Authentication/OpenAuth/Facebook/AppId
+  adx_sitesettingid: c65103c7-639f-4275-81f9-d7d01653bff4
+- adx_description: Limits direct Vendor Invitation Web API access to fields used by the registration experience.
+  adx_name: Webapi/agt_vendor/fields
+  adx_sitesettingid: c7b38eb9-1eb7-4470-ac1c-08e021becc56
+  adx_value: agt_vendorid,agt_vendorno,agt_vendorname,agt_vendoremail,agt_vendorstatus,agt_vendortype,agt_vendorgroup,agt_phone,agt_street,agt_city,agt_state,agt_zip,agt_country,agt_termsofpayment,agt_methodofpayement,agt_bankname,agt_accountno,agt_currency,agt_organizationtype,agt_registrationlanguage,agt_organizationnumber,agt_federaltaxid,agt_taxidtype,agt_businessaddressline2,agt_registeredsameasbusiness,agt_registeredaddressline1,agt_registeredaddressline2,agt_registeredcity,agt_registeredstate,agt_registeredpostalcode,agt_registeredcountry,agt_primarycontactname,agt_primarycontactnumber,agt_remittanceemail,agt_accountholdername,agt_bankcountry,agt_routingnumber,agt_swiftcode,agt_bankaddress,agt_remittancesameasbusiness,agt_remittanceaddressline1,agt_remittanceaddressline2,agt_remittancecity,agt_remittancestate,agt_remittancezip,agt_remittancecountry,agt_remittancedetails,agt_portalcontact,agt_neededit,agt_documentedit,agt_notifications,agt_vendorsupport,createdon,modifiedon,agt_portalcontactid,agt_documentupload
+- adx_description: Specifies the default value for the SameSite attribute on HTTP cookies set by the portal.
+  adx_name: HTTP/SameSite/Default
+  adx_sitesettingid: c7cf319c-2f79-4b68-8f89-93713c145d93
+  adx_value: Lax
+- adx_name: Authentication/OpenAuth/LinkedIn/ConsumerKey
+  adx_sitesettingid: c7e5336b-e75b-4daf-b4b2-8792c898a198
+- adx_name: Authentication/OpenAuth/Twitter/ConsumerKey
+  adx_sitesettingid: c90af111-ad4b-4c25-89c6-3cbab9661d0b
+- adx_name: ThemeFeature
+  adx_sitesettingid: caca63c0-5de9-4110-9d5e-8b9d058140fc
+  adx_value: '{"status":"enable","selectedThemeId":"f21551a1-7244-432f-ad88-220609e070d3","version":"V2"}'
+- adx_name: Authentication/OpenAuth/Microsoft/ClientSecret
+  adx_sitesettingid: cbcf7776-79d1-423a-b958-59e3c40bde34
+- adx_description: Enables Note records used for Vendor document attachments.
+  adx_name: Webapi/annotation/enabled
+  adx_sitesettingid: d1946de6-829b-434f-9fbc-475f2e7e3002
+  adx_value: true
+- adx_description: Applies the platform password-complexity policy to local portal accounts.
+  adx_name: Authentication/UserManager/PasswordValidator/EnforcePasswordPolicy
+  adx_sitesettingid: d4ac2c03-f993-4dc1-8231-45d44cdf1c1f
+  adx_value: true
+- adx_name: Forms/a654cf8c-fbe8-441c-a623-56bf3e5d3ab0/EnableGenAIFormsAssistant
+  adx_sitesettingid: d6a712ae-528d-4f9f-87e3-dfcc50fe4799
+  adx_value: true
+- adx_description: Used to group a set of entities under an entry in the record type facet view.
+  adx_name: Search/RecordTypeFacetsEntities
+  adx_sitesettingid: d9405da5-2d6e-4f88-a438-543a55c5c1f9
+  adx_value: Downloads:annotation,adx_webfile
+- adx_name: Authentication/OpenAuth/Microsoft/ClientId
+  adx_sitesettingid: dae1d082-21c8-4e96-85c5-1ba4201efddd
+- adx_description: A true or false value. If set to true, the local account will be marked as deprecated. The portal user will be required to migrate to a non-deprecated account.
+  adx_name: Authentication/Registration/LocalLoginDeprecated
+  adx_sitesettingid: ed06a6da-9d33-4c76-8553-3c746b5eef23
+  adx_value: False
+- adx_name: Authentication/OpenAuth/Twitter/ConsumerSecret
+  adx_sitesettingid: ee19d138-8611-451b-aebc-de3485aae8e3
+- adx_description: Allows the authenticated portal session to be remembered on the user's device.
+  adx_name: Authentication/Registration/RememberMeEnabled
+  adx_sitesettingid: f0533865-17ff-4da4-8871-9e5b923bdb96
+  adx_value: true
+- adx_description: A date/time value in GMT format to represent the effective date of the current published terms and conditions. If the terms agreement is enabled, portal users that have not accepted the terms after this date will be asked to accept them the next time they sign in. If the date is not provided, and the terms agreement is enabled, the terms will be presented every time portal users sign in.
+  adx_name: Authentication/Registration/TermsPublicationDate
+  adx_sitesettingid: f3392d83-89cb-45c2-9608-15d30c1027e3
+- adx_description: Setting controls whether attachments will be displayed on Knowledge articles
+  adx_name: KnowledgeManagement/DisplayNotes
+  adx_sitesettingid: f7b2024b-e284-45bc-bbb5-b363b56c69e3
+  adx_value: false
+- adx_description: Determines if faceted search is used for this portal.
+  adx_name: Search/FacetedView
+  adx_sitesettingid: f7c5738a-1562-43eb-bdc5-46eb08b14d9c
+  adx_value: True
+- adx_name: Authentication/Registration/InvitationEnabled
+  adx_sitesettingid: fcdee080-f3c6-4491-b382-7b8872fc5048
+  adx_value: false
+- adx_description: Denies use of the portal to minors without parental consent. By default, it is set to false.
+  adx_name: Authentication/Registration/DenyMinorsWithoutParentalConsent
+  adx_sitesettingid: fee08ef2-d8c4-4ce2-aacc-4ef56d84dbb5
+  adx_value: false
+- adx_description: Site setting that controls the depth of the webpage hierarchy that’s cloned in a newly-added supported language. Web link sets and content snippets are cloned in the newly-added language when webpages are cloned.
+  adx_name: MultiLanguage/MaximumDepthToClone
+  adx_sitesettingid: ff9c1136-081d-4797-b506-b1194fc520ca
+  adx_value: 3

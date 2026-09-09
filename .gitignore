@@ -1,0 +1,14 @@
+# Local working files, not part of the portal source.
+main.html
+
+# pac local state. Holds the Dataverse org URL and download bookkeeping,
+# which is environment specific and of no use in source control.
+.portalconfig/
+
+# EXCLUDED ON PURPOSE - CONTAINS LIVE CREDENTIALS.
+# Vendor Portal Configuration carries the two Power Automate HTTP trigger URLs
+# (automation.submissionFlowUrl and the invitation flow). Each one ends in a
+# sig= signature that is a working credential: anyone holding the URL can fire
+# the flow. This repository is public, so the template must never be committed.
+# Pull it straight from the environment with pac pages download when you need it.
+web-templates/vendor-portal-configuration/

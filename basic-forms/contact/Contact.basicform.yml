@@ -1,0 +1,15 @@
+adx_attachfilestoragelocation: 756150000
+adx_captcharequired: true
+adx_containername: ''
+adx_entityformid: a654cf8c-fbe8-441c-a623-56bf3e5d3ab0
+adx_entityname: contact
+adx_entitypermissionsenabled: true
+adx_formname: Contact
+adx_hideformonsuccess: true
+adx_maximumnooffiles: 5
+adx_mode: 100000000
+adx_name: Contact
+adx_onsuccess: 756150000
+adx_redirectwebpage: 
+adx_showcaptchaforauthenticatedusers: true
+adx_storageaccountname: ''

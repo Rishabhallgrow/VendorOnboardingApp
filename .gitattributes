@@ -1,0 +1,5 @@
+# Power Pages source is byte sensitive. Line endings differ per file - the vendor
+# registration page is CRLF, the Home page copy and custom JS are LF, and the
+# Vendor Workspace UI Refinements template is CRLF. Git must not normalise any of
+# it, or an upload from a clone would rewrite every line of the wrong files.
+* -text

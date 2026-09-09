@@ -1,0 +1,451 @@
+<link rel="stylesheet" href="/customtheme.css?v=20260812-auth-visibility-v29">
+{% include 'Vendor Portal Configuration' %}
+{% include 'Portal Web API Wrapper' %}
+{% comment %} AGTRP040926++ Presentation-only refinements for the vendor workspace. {% endcomment %}
+{% include 'Vendor Workspace UI Refinements' %}
+{% comment %} AGTRP040926-- {% endcomment %}
+{% assign homeurl = website.adx_partialurl %}
+
+<header class="portal-top-shell" aria-label="32BJ vendor onboarding navigation" data-portal-shell="32bj-dashboard-v12">
+  <div class="portal-topbar">
+    <a class="portal-top-brand" href="/" aria-label="32BJ Vendor Onboarding home">
+      <span class="portal-top-logo-frame"><img src="/32bj-benefit-funds-logo.png?v=20260812-logo-v17" width="48" height="48" alt="Building Service 32BJ Benefit Funds" loading="eager" decoding="async" fetchpriority="high"></span>
+      <span class="portal-top-brand-copy">
+        <strong>Vendor Onboarding</strong>
+        <small>Building Service 32BJ Benefit Funds</small>
+      </span>
+    </a>
+
+    <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portalPrimaryNavigation">
+      <span></span><span></span><span></span><span class="sr-only">Toggle navigation</span>
+    </button>
+
+    <div class="portal-top-content" id="portalPrimaryNavigation">
+      {% if user %}
+      <div class="portal-top-utilities">
+        <button class="portal-header-support portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.3 1-1.3 2.1M12 17.5h.01"/></svg>
+          <span>Help &amp; Support</span>
+        </button>
+        <a class="portal-notification-link" href="/#vendorNotificationsPanel" aria-label="Notifications">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+          <span id="portalNotificationCount" class="portal-notification-count" hidden>0</span>
+        </a>
+        <a class="portal-user-summary" href="/#account" data-vendor-workspace-view="account">
+          <span class="portal-user-avatar" aria-hidden="true">{{ user.fullname | slice: 0, 1 | escape }}</span>
+          <span><strong>{{ user.fullname | default: 'Vendor user' | escape }}</strong><small>Vendor account</small></span>
+          <svg class="portal-user-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></svg>
+        </a>
+        <a class="portal-signout-button" href="{% if homeurl %}/{{ homeurl }}{% endif %}{{ website.sign_out_url_substitution }}">Sign out</a>
+      </div>
+      {% else %}
+      <nav class="portal-top-links" aria-label="Primary navigation">
+        <a class="portal-top-link" href="/" data-nav-path="/">Overview</a>
+        <a class="portal-top-link" href="/#how-it-works">How it works</a>
+        <a class="portal-top-link" href="/#requirements">Requirements</a>
+        <button class="portal-top-link portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">Support</button>
+      </nav>
+      <div class="portal-top-account">
+        <a class="portal-create-button" href="/SignIn?returnUrl=%2F"><svg class="portal-action-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="3"/><path d="M6 20c.5-4 2.5-6 6-6s5.5 2 6 6"/></svg> Sign in</a>
+        <a class="portal-signin-button" href="/Account/Login/Register?returnUrl=%2F">Get Started</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<div class="portal-support-layer" id="portalSupportDialog" hidden>
+  <button class="portal-support-backdrop" type="button" data-support-close aria-label="Close vendor support"></button>
+  <section class="portal-support-dialog portal-support-request-dialog" role="dialog" aria-modal="true" aria-labelledby="portalSupportTitle"
+           data-contact-id="{% if user %}{{ user.id | escape }}{% endif %}"
+           data-contact-name="{% if user %}{{ user.fullname | escape }}{% endif %}"
+           data-contact-email="{% if user %}{{ user.emailaddress1 | escape }}{% endif %}">
+    <div class="portal-support-dialog-head">
+      <div>
+        <span>32BJ vendor support</span>
+        <h2 id="portalSupportTitle">Tell us how we can help</h2>
+      </div>
+      <button class="portal-support-close" type="button" data-support-close aria-label="Close vendor support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>
+    </div>
+    {% if user %}
+    <p class="portal-support-intro">Your request will be saved to your vendor record so the onboarding team can review it in context.</p>
+    <form id="portalSupportForm" class="portal-support-form" novalidate>
+      <fieldset class="portal-support-priority">
+        <legend>Request type</legend>
+        <label><input type="radio" name="portalSupportPriority" value="standard" checked><span><strong>General support</strong><small>Registration, account, or document guidance.</small></span></label>
+        <label><input type="radio" name="portalSupportPriority" value="critical"><span><strong>Critical help</strong><small>Use only when work is blocked or time-sensitive.</small></span></label>
+      </fieldset>
+      <div class="portal-support-field">
+        <label for="portalSupportMessage">How can we help? <span aria-hidden="true">*</span></label>
+        <textarea id="portalSupportMessage" name="portalSupportMessage" rows="5" maxlength="1800" required aria-describedby="portalSupportHint portalSupportCount"></textarea>
+        <div class="portal-support-field-meta"><small id="portalSupportHint">Do not include passwords, bank account numbers, or other sensitive information.</small><small id="portalSupportCount">0 / 1800</small></div>
+      </div>
+      <p id="portalSupportFeedback" class="portal-support-feedback" role="status" aria-live="polite" hidden></p>
+      <div class="portal-support-submit-row">
+        <a id="portalSupportPhone" href="mailto:APSupport@32bjfunds.com">Need help? <strong>APSupport@32bjfunds.com</strong></a>
+        <button id="portalSupportSubmit" type="submit">Send support request</button>
+      </div>
+    </form>
+    {% else %}
+    <div class="portal-support-signed-out">
+      <p>Sign in so your support request can be linked securely to your vendor registration.</p>
+      <a class="portal-signin-button" href="/SignIn?returnUrl=%2F">Sign in to request support</a>
+      <span>or email Vendor Onboarding support at <a id="portalSupportPhone" href="mailto:APSupport@32bjfunds.com">APSupport@32bjfunds.com</a>.</span>
+    </div>
+    {% endif %}
+    <p class="portal-support-hours">Employer Services hours: <span id="portalSupportHours">9:00 AM to 5:00 PM, Monday through Friday</span>.</p>
+  </section>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var portalConfig = window.VendorPortalConfig || {};
+    var supportConfig = portalConfig.support || {};
+    var routeConfig = portalConfig.routes || {};
+    var currentPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    document.querySelectorAll('.portal-top-link[data-nav-path]').forEach(function (link) {
+      var targetPath = (link.getAttribute('data-nav-path') || '').toLowerCase();
+      if (targetPath === currentPath || (targetPath !== '/' && currentPath.indexOf(targetPath) === 0)) {
+        link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+
+    var toggle = document.querySelector('.portal-menu-toggle');
+    var navigation = document.getElementById('portalPrimaryNavigation');
+    if (toggle && navigation) {
+      toggle.addEventListener('click', function () {
+        var isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        navigation.classList.toggle('is-open', !isOpen);
+      });
+
+      navigation.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          toggle.setAttribute('aria-expanded', 'false');
+          navigation.classList.remove('is-open');
+        });
+      });
+    }
+
+    var supportDialog = document.getElementById('portalSupportDialog');
+    var supportCloseButton = supportDialog ? supportDialog.querySelector('.portal-support-close') : null;
+    var previousSupportFocus = null;
+
+    function setText(id, value) {
+      var element = document.getElementById(id);
+      if (element && value) element.textContent = value;
+    }
+
+    function setHref(id, value) {
+      var element = document.getElementById(id);
+      if (element && value) element.setAttribute('href', value);
+    }
+
+    setText('portalSupportHours', supportConfig.hours);
+    // AGTRP030926++ Support contact is the Vendor Onboarding mailbox, not the phone line.
+    // Was: phone.setAttribute('href', 'tel:+1' + digits) built from supportConfig.phone,
+    // which overwrote the mailto in the markup on every page load.
+    if (supportConfig.email) {
+      var supportLink = document.getElementById('portalSupportPhone');
+      if (supportLink) {
+        supportLink.setAttribute('href', 'mailto:' + supportConfig.email);
+        var supportCopy = supportLink.querySelector('strong') || supportLink.querySelector('small');
+        if (supportCopy) supportCopy.textContent = supportConfig.email;
+      }
+    }
+    // AGTRP030926--
+
+    function openSupportDialog(trigger) {
+      if (!supportDialog) return;
+      previousSupportFocus = trigger || document.activeElement;
+      supportDialog.hidden = false;
+      document.body.classList.add('portal-support-open');
+      var supportMessage = document.getElementById('portalSupportMessage');
+      if (supportMessage) supportMessage.focus();
+      else if (supportCloseButton) supportCloseButton.focus();
+    }
+
+    function closeSupportDialog() {
+      if (!supportDialog) return;
+      supportDialog.hidden = true;
+      document.body.classList.remove('portal-support-open');
+      if (previousSupportFocus && previousSupportFocus.focus) previousSupportFocus.focus();
+    }
+
+    document.querySelectorAll('.portal-support-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () { openSupportDialog(trigger); });
+    });
+    if (supportDialog) {
+      supportDialog.querySelectorAll('[data-support-close]').forEach(function (button) {
+        button.addEventListener('click', closeSupportDialog);
+      });
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        if (supportDialog && !supportDialog.hidden) closeSupportDialog();
+        if (toggle && navigation && navigation.classList.contains('is-open')) {
+          toggle.setAttribute('aria-expanded', 'false');
+          navigation.classList.remove('is-open');
+          toggle.focus();
+        }
+        return;
+      }
+
+      if (event.key !== 'Tab' || !supportDialog || supportDialog.hidden) return;
+      var focusable = Array.prototype.slice.call(supportDialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    var supportForm = document.getElementById('portalSupportForm');
+    var supportMessage = document.getElementById('portalSupportMessage');
+    var supportCount = document.getElementById('portalSupportCount');
+    var supportFeedback = document.getElementById('portalSupportFeedback');
+    var supportSubmit = document.getElementById('portalSupportSubmit');
+    var automationConfig = portalConfig.automation || {};
+    var vendorConfig = (portalConfig.tables || {}).vendor || {};
+
+    function supportApiRequest(options) {
+      return new Promise(function (resolve, reject) {
+        if (!window.webapi || typeof window.webapi.safeAjax !== 'function') {
+          reject({ status: 503 });
+          return;
+        }
+        window.webapi.safeAjax(options).done(resolve).fail(reject);
+      });
+    }
+
+    function setSupportFeedback(message, tone) {
+      if (!supportFeedback) return;
+      supportFeedback.hidden = false;
+      supportFeedback.className = 'portal-support-feedback is-' + (tone || 'neutral');
+      supportFeedback.textContent = message;
+    }
+
+    function configuredFlowUrl() {
+      var value = String(automationConfig.criticalSupportFlowUrl || '').trim();
+      return /^https:\/\//i.test(value) && value.toUpperCase().indexOf('PASTE_') < 0 ? value : '';
+    }
+
+    // AGTRP180826++ Payload now carries a ready-to-send email as well as the structured fields, so the
+    // cloud flow can drop emailSubject / emailBodyHtml straight into "Send an email (V2)" with no
+    // expression building. The structured fields are still there for routing, filtering and logging.
+    // SECURITY: the trigger URL contains its own sig= token and is visible in page source. Fine for this
+    // private sandbox; before 32BJ goes public the flow should validate the caller (shared secret header,
+    // Entra-protected endpoint, or an Azure Function in front) because anyone could POST to it.
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // AGTRP180826++ Email-client-safe HTML: tables for layout and INLINE styles only.
+    // Outlook (Word rendering engine) strips <style> blocks and ignores flex/grid, so nothing here relies
+    // on them. Width is pinned to 600px, the standard safe width. No external images, so nothing is
+    // blocked by "download pictures" prompts. Drop emailBodyHtml straight into Send an email (V2) with
+    // the body set to HTML - no further formatting needed.
+    function buildSupportEmail(fields) {
+      var NAVY = '#0f2242', ACCENT = '#1f5ad1', LINE = '#d8dee7', MUTED = '#5c6879', INK = '#172033';
+      var vendorLabel = fields.vendorName || fields.portalContactName || 'Unknown vendor';
+      var subject = '[CRITICAL] Vendor support - ' + vendorLabel;
+
+      var rows = [
+        ['Vendor name', fields.vendorName],
+        ['Vendor email', fields.vendorEmail],
+        ['Raised by', fields.portalContactName],
+        ['Account email', fields.portalContactEmail],
+        ['Submitted (UTC)', fields.submittedAtUtc],
+        ['Vendor ID', fields.vendorId]
+      ];
+
+      var rowHtml = rows.map(function (r, index) {
+        var bg = index % 2 === 0 ? '#ffffff' : '#f7f9fc';
+        return '<tr>' +
+          '<td bgcolor="' + bg + '" style="padding:10px 14px;border-bottom:1px solid ' + LINE + ';font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:' + MUTED + ';white-space:nowrap;">' + escapeHtml(r[0]) + '</td>' +
+          '<td bgcolor="' + bg + '" style="padding:10px 14px;border-bottom:1px solid ' + LINE + ';font-family:Segoe UI,Arial,sans-serif;font-size:13px;color:' + INK + ';font-weight:600;">' + escapeHtml(r[1] || '-') + '</td>' +
+        '</tr>';
+      }).join('');
+
+      var bodyHtml =
+'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eef1f6" style="background:#eef1f6;margin:0;padding:24px 0;">' +
+  '<tr><td align="center">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border:1px solid ' + LINE + ';border-radius:6px;overflow:hidden;">' +
+
+      '<tr><td bgcolor="' + NAVY + '" style="background:' + NAVY + ';padding:20px 24px;">' +
+        '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#9fb4d4;">Building Service 32BJ Benefit Funds</div>' +
+        '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:19px;font-weight:700;color:#ffffff;padding-top:4px;">Vendor Onboarding</div>' +
+      '</td></tr>' +
+
+      '<tr><td style="padding:24px 24px 8px;">' +
+        '<span style="display:inline-block;background:#fdecea;color:#a4262c;font-family:Segoe UI,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:5px 10px;border-radius:3px;">Critical support request</span>' +
+        '<p style="margin:14px 0 0;font-family:Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.5;color:' + INK + ';">' +
+          '<strong>' + escapeHtml(vendorLabel) + '</strong> has raised a critical support request on the Vendor Onboarding portal and is waiting for a response.' +
+        '</p>' +
+      '</td></tr>' +
+
+      '<tr><td style="padding:20px 24px 0;">' +
+        '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:' + MUTED + ';padding-bottom:8px;">Vendor details</div>' +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ' + LINE + ';border-radius:4px;border-collapse:separate;">' + rowHtml + '</table>' +
+      '</td></tr>' +
+
+      '<tr><td style="padding:20px 24px 24px;">' +
+        '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:' + MUTED + ';padding-bottom:8px;">Message from the vendor</div>' +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
+          '<tr><td bgcolor="#fbfcfe" style="background:#fbfcfe;border:1px solid ' + LINE + ';border-left:4px solid ' + ACCENT + ';border-radius:4px;padding:14px 16px;font-family:Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.6;color:' + INK + ';white-space:pre-wrap;word-break:break-word;">' +
+            escapeHtml(fields.supportMessage) +
+          '</td></tr>' +
+        '</table>' +
+      '</td></tr>' +
+
+      '<tr><td bgcolor="#f7f9fc" style="background:#f7f9fc;border-top:1px solid ' + LINE + ';padding:14px 24px;font-family:Segoe UI,Arial,sans-serif;font-size:11px;line-height:1.5;color:' + MUTED + ';">' +
+        'Automated notification from the 32BJ Vendor Onboarding portal. Reply directly to the vendor at ' +
+        '<a href="mailto:' + escapeHtml(fields.vendorEmail || fields.portalContactEmail) + '" style="color:' + ACCENT + ';text-decoration:underline;">' + escapeHtml(fields.vendorEmail || fields.portalContactEmail || 'the address above') + '</a>.' +
+      '</td></tr>' +
+
+    '</table>' +
+  '</td></tr>' +
+'</table>';
+
+      var LF = String.fromCharCode(10);
+      var bodyText = 'CRITICAL VENDOR SUPPORT REQUEST' + LF + LF +
+        rows.map(function (r) { return r[0] + ': ' + (r[1] || '-'); }).join(LF) +
+        LF + LF + 'Message from the vendor:' + LF + String(fields.supportMessage || '');
+
+      return { subject: subject, html: bodyHtml, text: bodyText };
+    }
+
+    async function sendCriticalSupportAlert(vendor, message) {
+      var flowUrl = configuredFlowUrl();
+      if (!flowUrl) return false;
+
+      var fields = {
+        requestType: 'criticalVendorSupport',
+        vendorId: vendor[vendorConfig.idField] || '',
+        vendorName: vendor[vendorConfig.nameField] || '',
+        vendorEmail: vendor[vendorConfig.emailField] || '',
+        portalContactId: supportDialog.getAttribute('data-contact-id') || '',
+        portalContactName: supportDialog.getAttribute('data-contact-name') || '',
+        portalContactEmail: supportDialog.getAttribute('data-contact-email') || '',
+        supportMessage: message,
+        submittedAtUtc: new Date().toISOString(),
+        source: '32BJ Vendor Onboarding'
+      };
+
+      var mail = buildSupportEmail(fields);
+      fields.emailSubject = mail.subject;
+      fields.emailBodyHtml = mail.html;
+      fields.emailBodyText = mail.text;
+
+      var response = await fetch(flowUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(fields)
+      });
+      if (!response.ok) throw new Error('Critical support alert returned HTTP ' + response.status);
+      return true;
+    }
+    // AGTRP180826--
+
+    if (supportMessage && supportCount) {
+      supportMessage.addEventListener('input', function () {
+        supportCount.textContent = String(supportMessage.value.length) + ' / 1800';
+        if (supportFeedback) supportFeedback.hidden = true;
+      });
+    }
+
+    if (supportForm) {
+      supportForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var message = String(supportMessage ? supportMessage.value : '').trim();
+        var priorityControl = supportForm.querySelector('input[name="portalSupportPriority"]:checked');
+        var priority = priorityControl ? priorityControl.value : 'standard';
+        if (message.length < 10) {
+          setSupportFeedback('Please enter at least 10 characters so the support team has enough detail to help.', 'error');
+          if (supportMessage) supportMessage.focus();
+          return;
+        }
+
+        if (supportSubmit) {
+          supportSubmit.disabled = true;
+          supportSubmit.textContent = 'Sending request...';
+        }
+        supportForm.setAttribute('aria-busy', 'true');
+        setSupportFeedback('Saving your support request securely...', 'neutral');
+
+        try {
+          var vendorEntitySet = vendorConfig.entitySet;
+          var idField = vendorConfig.idField;
+          var nameField = vendorConfig.nameField;
+          var emailField = vendorConfig.emailField;
+          var supportField = vendorConfig.supportField;
+          var createdOnField = vendorConfig.createdOnField;
+          if (!vendorEntitySet || !idField || !nameField || !emailField || !supportField || !createdOnField) {
+            throw { code: 'environment-map-incomplete' };
+          }
+          var result = await supportApiRequest({
+            type: 'GET',
+            url: '/_api/' + vendorEntitySet + '?$select=' + [idField, nameField, emailField].join(',') + '&$orderby=' + createdOnField + ' desc&$top=1',
+            contentType: 'application/json',
+            dataType: 'json'
+          });
+          var vendors = result && Array.isArray(result.value) ? result.value : [];
+          if (!vendors.length) {
+            throw { code: 'vendor-not-started' };
+          }
+
+          var vendor = vendors[0];
+          var update = {};
+          update[supportField] = message;
+          await supportApiRequest({
+            type: 'PATCH',
+            url: '/_api/' + vendorEntitySet + '(' + vendor[idField] + ')',
+            contentType: 'application/json',
+            data: JSON.stringify(update)
+          });
+
+          var criticalAlertSent = true;
+          if (priority === 'critical') {
+            try {
+              criticalAlertSent = await sendCriticalSupportAlert(vendor, message);
+            } catch (flowError) {
+              criticalAlertSent = false;
+              console.error('Critical vendor support alert failed.', flowError);
+            }
+          }
+
+          if (supportMessage) supportMessage.value = '';
+          if (supportCount) supportCount.textContent = '0 / 1800';
+          if (priority === 'critical' && !criticalAlertSent) {
+            setSupportFeedback('Your request was saved. For an immediate response, please email Vendor Onboarding support at ' + (supportConfig.email || 'APSupport@32bjfunds.com') + '.', 'warning');
+          } else {
+            setSupportFeedback('Your support request was sent successfully.', 'success');
+          }
+        } catch (error) {
+          if (error && error.code === 'vendor-not-started') {
+            setSupportFeedback('Start your vendor registration first so this request can be linked to your company.', 'error');
+          } else if (error && error.code === 'environment-map-incomplete') {
+            setSupportFeedback('The portal environment mapping is incomplete. Contact the portal administrator.', 'error');
+          } else {
+            setSupportFeedback('We could not save your request right now. Please try again or call Employer Services.', 'error');
+            console.error('Vendor support request failed.', error);
+          }
+        } finally {
+          if (supportSubmit) {
+            supportSubmit.disabled = false;
+            supportSubmit.textContent = 'Send support request';
+          }
+          supportForm.removeAttribute('aria-busy');
+        }
+      });
+    }
+  });
+</script>

@@ -1,0 +1,67 @@
+<footer role="contentinfo" class="footer portal-footer d-print-none">
+  <div class="portal-footer-inner">
+    <div class="portal-footer-grid">
+      <div class="portal-footer-brand">
+        <span class="portal-footer-logo"><img src="/32bj-benefit-funds-logo.png" width="48" height="48" alt=""></span>
+        <div>
+          <strong>32BJ Vendor Onboarding</strong>
+          <small>A secure workspace for company registration, supporting documents, and onboarding updates.</small>
+        </div>
+      </div>
+
+      <nav class="portal-footer-column" aria-label="Vendor portal links">
+        <h2>Vendor portal</h2>
+        <a href="/">Overview</a>
+        {% if user %}
+        <a href="/#registration">Registration</a>
+        <a href="/#account">Account</a>
+        {% else %}
+        <a href="/SignIn?returnUrl=%2F">Sign in</a>
+        <a href="/Account/Login/Register?returnUrl=%2F">Create account</a>
+        {% endif %}
+      </nav>
+
+      <div class="portal-footer-column">
+        <h2>Help and contact</h2>
+        <button class="portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">Contact Employer Services</button>
+        <a href="https://32bjfundsemployer.org/contact-us/" target="_blank" rel="noopener">Official support page</a>
+      </div>
+    </div>
+
+    <div class="portal-footer-meta">
+      <div>{% editable snippets 'Footer' type: 'html' %}</div>
+      <div id="accessibilityLinkContainer"></div>
+    </div>
+  </div>
+</footer>
+
+<script type="text/javascript">
+  window.addEventListener('load', function () {
+    var accessibilityLinkContainer = document.getElementById('accessibilityLinkContainer');
+    if (!accessibilityLinkContainer) return;
+
+    var language = String(window.navigator.language || '').toLowerCase();
+    var accessibilityText = '';
+    var accessibilityHref = '';
+    if (language.indexOf('fr') === 0) {
+      accessibilityText = 'Accessibilité : partiellement conforme';
+      accessibilityHref = 'https://go.microsoft.com/fwlink/?linkid=2163806';
+    } else if (language.indexOf('it') === 0) {
+      accessibilityText = 'Accessibilità: parzialmente conforme';
+      accessibilityHref = 'https://go.microsoft.com/fwlink/?linkid=2208177';
+    }
+
+    if (!accessibilityText) {
+      accessibilityLinkContainer.remove();
+      return;
+    }
+
+    var accessibilityAnchor = document.createElement('a');
+    accessibilityAnchor.target = '_blank';
+    accessibilityAnchor.rel = 'noopener';
+    accessibilityAnchor.href = accessibilityHref;
+    accessibilityAnchor.title = accessibilityText;
+    accessibilityAnchor.textContent = accessibilityText;
+    accessibilityLinkContainer.appendChild(accessibilityAnchor);
+  });
+</script>

@@ -1,0 +1,578 @@
+/* AGTRP110826++ UI UX Pro Max calm vendor profile layout v9 */
+.vendor-profile-page {
+  --profile-primary: #1e3a5f;
+  --profile-accent: #1d64a3;
+  --profile-accent-soft: #eff6ff;
+  --profile-canvas: #f6f8fb;
+  --profile-surface: #ffffff;
+  --profile-ink: #0f172a;
+  --profile-muted: #526174;
+  --profile-line: #d9e3ee;
+  --profile-line-strong: #bfcedd;
+  color: var(--profile-ink) !important;
+  background: var(--profile-canvas) !important;
+}
+
+.vendor-profile-page #mainContent,
+.vendor-profile-page .wrapper-body {
+  padding-top: 28px !important;
+  background: transparent !important;
+}
+
+.vendor-profile-page .breadcrumb,
+.vendor-profile-page ol.breadcrumb {
+  display: none !important;
+}
+
+.vendor-profile-page .page-header {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.vendor-profile-page .page-header h1,
+.vendor-profile-page #mainContent > h1,
+.vendor-profile-page .wrapper-body > h1 {
+  margin: 0 !important;
+  color: var(--profile-ink) !important;
+  font-size: clamp(32px, 4vw, 46px) !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.08 !important;
+}
+
+.vendor-profile-page .profile-page,
+.vendor-profile-page form[action*="/Profile"],
+.vendor-profile-page form[action*="/profile"],
+.vendor-profile-page .vendor-profile-native {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.vendor-profile-page .profile-page > .row,
+.vendor-profile-page form[action*="/Profile"] > .row,
+.vendor-profile-page form[action*="/profile"] > .row,
+.vendor-profile-page .vendor-profile-native > .row {
+  display: grid !important;
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1fr) !important;
+  gap: 24px !important;
+  margin: 0 !important;
+}
+
+.vendor-profile-page .profile-page > .row > [class*="col-"],
+.vendor-profile-page form[action*="/Profile"] > .row > [class*="col-"],
+.vendor-profile-page form[action*="/profile"] > .row > [class*="col-"],
+.vendor-profile-page .vendor-profile-native > .row > [class*="col-"] {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+
+.vendor-profile-page .panel,
+.vendor-profile-page .list-group,
+.vendor-profile-page .nav-stacked,
+.vendor-profile-page .profile-info,
+.vendor-profile-page .profile-heading {
+  overflow: hidden !important;
+  border: 1px solid var(--profile-line) !important;
+  border-radius: 16px !important;
+  color: var(--profile-ink) !important;
+  background: var(--profile-surface) !important;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.06) !important;
+}
+
+.vendor-profile-page .list-group,
+.vendor-profile-page .nav-stacked {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+}
+
+.vendor-profile-page .panel + .panel,
+.vendor-profile-page .list-group + .panel,
+.vendor-profile-page .profile-info + .panel {
+  margin-top: 14px !important;
+}
+
+.vendor-profile-page .panel-heading,
+.vendor-profile-page .list-group-item,
+.vendor-profile-page .nav-stacked > li > a {
+  min-height: 48px !important;
+  padding: 13px 16px !important;
+  border-color: var(--profile-line) !important;
+  color: var(--profile-muted) !important;
+  background: var(--profile-surface) !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  text-decoration: none !important;
+}
+
+.vendor-profile-page .panel-heading {
+  color: var(--profile-ink) !important;
+  background: #f8fafc !important;
+}
+
+.vendor-profile-page .list-group-item:hover,
+.vendor-profile-page .list-group-item:focus-visible,
+.vendor-profile-page .nav-stacked > li > a:hover,
+.vendor-profile-page .nav-stacked > li > a:focus-visible,
+.vendor-profile-page .list-group-item.active,
+.vendor-profile-page .nav-stacked > li.active > a {
+  border-color: #bfd7ef !important;
+  color: var(--profile-accent) !important;
+  background: var(--profile-accent-soft) !important;
+}
+
+.vendor-profile-page .profile-page img,
+.vendor-profile-page form[action*="/Profile"] img,
+.vendor-profile-page form[action*="/profile"] img {
+  width: 72px !important;
+  height: 72px !important;
+  object-fit: cover !important;
+  border: 5px solid #edf4fb !important;
+  border-radius: 18px !important;
+  background: #eef3f8 !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance {
+  display: grid !important;
+  grid-template-columns: 56px minmax(0, 1fr) !important;
+  gap: 18px !important;
+  width: 100% !important;
+  margin: 0 0 20px !important;
+  padding: 24px !important;
+  border: 1px solid #cfe0f1 !important;
+  border-radius: 18px !important;
+  color: var(--profile-ink) !important;
+  background: #f4f9fd !important;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.05) !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-icon {
+  display: grid !important;
+  width: 56px !important;
+  height: 56px !important;
+  place-items: center !important;
+  border: 1px solid #c2d9ef !important;
+  border-radius: 15px !important;
+  color: var(--profile-primary) !important;
+  background: #ffffff !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-icon svg {
+  width: 25px !important;
+  height: 25px !important;
+  stroke-width: 1.8 !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-copy,
+.vendor-profile-page .vendor-profile-guidance-copy > * {
+  min-width: 0 !important;
+}
+
+.vendor-profile-page .vendor-profile-eyebrow {
+  margin: 0 0 5px !important;
+  color: var(--profile-accent) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance strong {
+  display: block !important;
+  margin: 0 !important;
+  color: var(--profile-ink) !important;
+  font-size: clamp(20px, 2.5vw, 26px) !important;
+  font-weight: 730 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-copy > p:not(.vendor-profile-eyebrow) {
+  max-width: 760px !important;
+  margin: 7px 0 0 !important;
+  color: var(--profile-muted) !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.vendor-profile-page .vendor-profile-assurances {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px 18px !important;
+  margin: 16px 0 0 !important;
+  padding: 14px 0 0 !important;
+  border-top: 1px solid #d8e6f3 !important;
+  list-style: none !important;
+}
+
+.vendor-profile-page .vendor-profile-assurances li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  color: #35526f !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+
+.vendor-profile-page .vendor-profile-assurances svg {
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+  color: var(--profile-accent) !important;
+  stroke-width: 2 !important;
+}
+
+.vendor-profile-page fieldset,
+.vendor-profile-page .tab,
+.vendor-profile-page .crmEntityFormView,
+.vendor-profile-page .entity-form {
+  border-color: var(--profile-line) !important;
+  border-radius: 18px !important;
+  color: var(--profile-ink) !important;
+  background: var(--profile-surface) !important;
+}
+
+.vendor-profile-page .crmEntityFormView,
+.vendor-profile-page .entity-form {
+  padding: 24px !important;
+  box-shadow: 0 10px 30px rgba(30, 58, 95, 0.07) !important;
+}
+
+.vendor-profile-page label {
+  color: #334155 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.vendor-profile-page .form-control,
+.vendor-profile-page input[type="text"],
+.vendor-profile-page input[type="email"],
+.vendor-profile-page input[type="tel"],
+.vendor-profile-page select,
+.vendor-profile-page textarea {
+  min-height: 48px !important;
+  border: 1px solid var(--profile-line-strong) !important;
+  border-radius: 11px !important;
+  color: var(--profile-ink) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  font-size: 16px !important;
+}
+
+.vendor-profile-page .form-control:focus,
+.vendor-profile-page input:focus,
+.vendor-profile-page select:focus,
+.vendor-profile-page textarea:focus {
+  border-color: var(--profile-accent) !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 4px rgba(29, 100, 163, 0.16) !important;
+}
+
+.vendor-profile-page .btn-primary,
+.vendor-profile-page input[type="submit"] {
+  min-height: 48px !important;
+  padding: 0 20px !important;
+  border: 1px solid var(--profile-primary) !important;
+  border-radius: 11px !important;
+  color: #ffffff !important;
+  background: var(--profile-primary) !important;
+  box-shadow: 0 7px 18px rgba(30, 58, 95, 0.16) !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+}
+
+.vendor-profile-page .btn-primary:hover,
+.vendor-profile-page .btn-primary:focus-visible,
+.vendor-profile-page input[type="submit"]:hover,
+.vendor-profile-page input[type="submit"]:focus-visible {
+  border-color: #142f4e !important;
+  background: #142f4e !important;
+}
+
+.vendor-profile-page .alert {
+  padding: 16px 18px !important;
+  border-radius: 13px !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+
+@media (max-width: 860px) {
+  .vendor-profile-page .profile-page > .row,
+  .vendor-profile-page form[action*="/Profile"] > .row,
+  .vendor-profile-page form[action*="/profile"] > .row,
+  .vendor-profile-page .vendor-profile-native > .row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .vendor-profile-page .panel + .panel,
+  .vendor-profile-page .list-group + .panel,
+  .vendor-profile-page .profile-info + .panel {
+    margin-top: 10px !important;
+  }
+
+  .vendor-profile-page .list-group,
+  .vendor-profile-page .nav-stacked {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .vendor-profile-page .list-group-item,
+  .vendor-profile-page .nav-stacked > li > a {
+    justify-content: center !important;
+    padding-right: 10px !important;
+    padding-left: 10px !important;
+    text-align: center !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .vendor-profile-page #mainContent,
+  .vendor-profile-page .wrapper-body {
+    padding-top: 16px !important;
+  }
+
+  .vendor-profile-page .vendor-profile-guidance {
+    grid-template-columns: 1fr !important;
+    padding: 20px !important;
+    border-radius: 16px !important;
+  }
+
+  .vendor-profile-page .vendor-profile-guidance-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .vendor-profile-page .vendor-profile-assurances {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+
+  .vendor-profile-page .list-group-item,
+  .vendor-profile-page .nav-stacked > li > a {
+    font-size: 12px !important;
+  }
+
+  .vendor-profile-page .crmEntityFormView,
+  .vendor-profile-page .entity-form {
+    padding: 18px !important;
+    border-radius: 15px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vendor-profile-page *,
+  .vendor-profile-page *::before,
+  .vendor-profile-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* AGTRP110826-- */
+
+/* AGTRP110826++ Quiet light flat vendor profile v10 */
+.vendor-profile-page {
+  --profile-primary: #0f172a;
+  --profile-accent: #0369a1;
+  --profile-accent-soft: #eff6ff;
+  --profile-canvas: #f8fafc;
+  --profile-surface: #ffffff;
+  --profile-ink: #0f172a;
+  --profile-muted: #526174;
+  --profile-line: #e2e8f0;
+  --profile-line-strong: #cbd5e1;
+  background: #f8fafc !important;
+}
+
+.vendor-profile-page #mainContent,
+.vendor-profile-page .wrapper-body {
+  padding-top: 26px !important;
+}
+
+.vendor-profile-page .page-header {
+  margin-bottom: 16px !important;
+}
+
+.vendor-profile-page .page-header h1,
+.vendor-profile-page #mainContent > h1,
+.vendor-profile-page .wrapper-body > h1 {
+  font-size: clamp(30px, 3vw, 36px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.vendor-profile-page .profile-page > .row,
+.vendor-profile-page form[action*="/Profile"] > .row,
+.vendor-profile-page form[action*="/profile"] > .row,
+.vendor-profile-page .vendor-profile-native > .row {
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) !important;
+  gap: 20px !important;
+}
+
+.vendor-profile-page .panel,
+.vendor-profile-page .list-group,
+.vendor-profile-page .nav-stacked,
+.vendor-profile-page .profile-info,
+.vendor-profile-page .profile-heading {
+  border-color: var(--profile-line) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.vendor-profile-page .panel-heading,
+.vendor-profile-page .list-group-item,
+.vendor-profile-page .nav-stacked > li > a {
+  min-height: 44px !important;
+  padding: 11px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.vendor-profile-page .list-group-item:hover,
+.vendor-profile-page .list-group-item:focus-visible,
+.vendor-profile-page .nav-stacked > li > a:hover,
+.vendor-profile-page .nav-stacked > li > a:focus-visible,
+.vendor-profile-page .list-group-item.active,
+.vendor-profile-page .nav-stacked > li.active > a {
+  border-color: var(--profile-line) !important;
+  color: var(--profile-accent) !important;
+  background: #eff6ff !important;
+}
+
+.vendor-profile-page .profile-page img,
+.vendor-profile-page form[action*="/Profile"] img,
+.vendor-profile-page form[action*="/profile"] img {
+  width: 60px !important;
+  height: 60px !important;
+  border: 3px solid #f1f5f9 !important;
+  border-radius: 6px !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance {
+  grid-template-columns: 46px minmax(0, 1fr) !important;
+  gap: 14px !important;
+  margin-bottom: 16px !important;
+  padding: 20px !important;
+  border-color: var(--profile-line) !important;
+  border-radius: 6px !important;
+  background: #f8fafc !important;
+  box-shadow: none !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-icon {
+  width: 46px !important;
+  height: 46px !important;
+  border-color: #bae6fd !important;
+  border-radius: 5px !important;
+  color: var(--profile-accent) !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-icon svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.vendor-profile-page .vendor-profile-eyebrow {
+  margin-bottom: 3px !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance strong {
+  font-size: clamp(19px, 2vw, 23px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.vendor-profile-page .vendor-profile-guidance-copy > p:not(.vendor-profile-eyebrow) {
+  font-size: 14px !important;
+}
+
+.vendor-profile-page .vendor-profile-assurances {
+  margin-top: 13px !important;
+  padding-top: 12px !important;
+  border-top-color: var(--profile-line) !important;
+}
+
+.vendor-profile-page fieldset,
+.vendor-profile-page .tab,
+.vendor-profile-page .crmEntityFormView,
+.vendor-profile-page .entity-form {
+  border-color: var(--profile-line) !important;
+  border-radius: 6px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.vendor-profile-page .crmEntityFormView,
+.vendor-profile-page .entity-form {
+  padding: 22px !important;
+}
+
+.vendor-profile-page .form-control,
+.vendor-profile-page input[type="text"],
+.vendor-profile-page input[type="email"],
+.vendor-profile-page input[type="tel"],
+.vendor-profile-page select,
+.vendor-profile-page textarea {
+  min-height: 46px !important;
+  border-radius: 6px !important;
+}
+
+.vendor-profile-page .btn-primary,
+.vendor-profile-page input[type="submit"] {
+  min-height: 44px !important;
+  border-color: var(--profile-accent) !important;
+  border-radius: 6px !important;
+  background: var(--profile-accent) !important;
+  box-shadow: none !important;
+  font-weight: 650 !important;
+}
+
+.vendor-profile-page .btn-primary:hover,
+.vendor-profile-page .btn-primary:focus-visible,
+.vendor-profile-page input[type="submit"]:hover,
+.vendor-profile-page input[type="submit"]:focus-visible {
+  border-color: #075985 !important;
+  background: #075985 !important;
+}
+
+@media (max-width: 860px) {
+  .vendor-profile-page .profile-page > .row,
+  .vendor-profile-page form[action*="/Profile"] > .row,
+  .vendor-profile-page form[action*="/profile"] > .row,
+  .vendor-profile-page .vendor-profile-native > .row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .vendor-profile-page .vendor-profile-guidance {
+    grid-template-columns: 42px minmax(0, 1fr) !important;
+    padding: 16px !important;
+  }
+
+  .vendor-profile-page .vendor-profile-guidance-icon {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .vendor-profile-page .crmEntityFormView,
+  .vendor-profile-page .entity-form {
+    padding: 16px !important;
+  }
+}
+/* AGTRP110826-- */

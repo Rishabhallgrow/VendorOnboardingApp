@@ -1,0 +1,636 @@
+{% include 'Portal Web API Wrapper' %}
+<link rel="stylesheet" href="/customtheme.css?v=20260812-auth-visibility-v29" />
+
+{% if user %} {% assign vendor_first_name = user.fullname | split: ' ' | first %} {% fetchxml signed_in_vendor_identity %}
+<fetch top="1" mapping="logical">
+  <entity name="agt_vendor">
+    <attribute name="agt_vendorid"></attribute>
+    <attribute name="agt_vendorname"></attribute>
+    <attribute name="agt_documentedit"></attribute>
+    <attribute name="modifiedon"></attribute>
+    <filter><condition attribute="agt_portalcontact" operator="eq" value="{{ user.id }}"></condition></filter>
+    <order attribute="modifiedon" descending="true"></order>
+  </entity>
+</fetch>
+{% endfetchxml %} {% assign signed_in_vendor = signed_in_vendor_identity.results.entities | first %} {% if signed_in_vendor %}<span id="vendorServerIdentity" hidden data-vendor-id="{{ signed_in_vendor.agt_vendorid | escape }}" data-vendor-name="{{ signed_in_vendor.agt_vendorname | escape }}" data-document-edit="{{ signed_in_vendor.agt_documentedit | escape }}"></span>{% endif %}
+<!-- AGTRP140826++ The signed-in Contact identity must render for EVERY authenticated user, not only when a
+     linked Vendor already exists. The dashboard uses it to recover a Vendor row whose agt_portalcontact was
+     never written (records created between the 2026-08-13 SAVE-403 fix and this one) and to self-heal the link. -->
+<span id="portalContactIdentity" hidden
+      data-contact-id="{{ user.id | escape }}"
+      data-contact-email="{{ user.emailaddress1 | escape }}"
+      data-contact-username="{{ user.adx_identity_username | escape }}"></span>
+<!-- AGTRP140826-- -->
+<div class="vd2-app" id="vendorDashboardRoot">
+  <aside class="vd2-sidebar" aria-label="Vendor workspace navigation">
+    <nav class="vd2-side-nav">
+      <a class="is-active" href="#dashboard" data-vendor-workspace-view="dashboard" aria-current="page"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M9 20v-6h6v6" /></svg><span>Dashboard</span></a
+      >
+      <a href="#registration" data-vendor-workspace-view="registration"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 12h6M10 16h6M4 7H2v14h2" /></svg><span>Registration</span></a
+      >
+      <a href="#documents" data-vendor-workspace-view="documents"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg><span>Documents</span></a
+      >
+      <a href="#vendorNotificationsPanel"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4zM8 9h8M8 13h5" /></svg><span>Notifications</span><b id="vendorSidebarNotificationCount" class="vd2-nav-badge" hidden>0</b></a
+      >
+      <a href="#account" data-vendor-workspace-view="account"
+        ><svg aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7" /></svg
+        ><span>Account</span></a
+      >
+    </nav>
+
+    <section class="vd2-side-help" aria-label="Vendor support">
+      <span class="vd2-icon-tile"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z" /></svg
+      ></span>
+      <h2>Need help?</h2>
+      <p>Our onboarding team is here to help.</p>
+      <button class="portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">Contact support <span aria-hidden="true">→</span></button>
+    </section>
+  </aside>
+
+  <main class="vd2-main" id="vendorWorkspaceMain">
+    <div class="vd2-dashboard-overview" id="vendorDashboardOverview">
+      <section class="vd2-hero" aria-labelledby="vendor-home-title">
+        <svg class="vd2-skyline" aria-hidden="true" viewBox="0 0 900 310" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="vd2Sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#effaff" />
+              <stop offset="1" stop-color="#b9e8fb" />
+            </linearGradient>
+            <linearGradient id="vd2Water" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#d9f4ff" />
+              <stop offset=".5" stop-color="#80d1ee" />
+              <stop offset="1" stop-color="#dff7ff" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#vd2Sky)" d="M0 0h900v310H0z" />
+          <g fill="#fff" opacity=".92">
+            <path d="M95 72c21-28 61-24 76 5 26-13 58 2 64 27H55c4-20 20-32 40-32Z" />
+            <path d="M510 54c20-28 61-26 79 3 30-12 62 5 67 31H468c4-21 21-34 42-34Z" />
+          </g>
+          <g stroke="#7bbfe0" stroke-width="2" fill="#d7f0fa"><path d="M250 222V104h52v118M312 222V72h66v150M390 222V122h47v100M448 222V90h72v132M532 222V112h45v110M589 222V62h78v160M680 222V132h44v90M736 222V98h62v124" /></g>
+          <g fill="#84c9e7" opacity=".7"><path d="M263 120h8v83h-8zM280 120h8v83h-8zM328 88h10v115h-10zM349 88h10v115h-10zM462 108h12v95h-12zM486 108h12v95h-12zM607 82h12v121h-12zM638 82h12v121h-12zM753 115h10v88h-10zM776 115h10v88h-10z" /></g>
+          <path fill="#56a8cd" d="M170 220c65-13 130-8 195 4 76 14 157 13 238-3 83-16 177-13 297 11v28H0v-27c57 5 113 1 170-13Z" />
+          <path fill="url(#vd2Water)" d="M0 250h900v60H0z" />
+          <g fill="#50b778">
+            <circle cx="246" cy="221" r="19" />
+            <circle cx="276" cy="222" r="23" />
+            <circle cx="711" cy="220" r="22" />
+            <circle cx="746" cy="222" r="25" />
+            <circle cx="790" cy="224" r="19" />
+          </g>
+          <g stroke="#fff" opacity=".75"><path d="M130 270h260M455 282h280M225 297h180M620 260h205" /></g>
+        </svg>
+
+        <div class="vd2-hero-copy">
+          <span class="vd2-eyebrow">Welcome back</span>
+          <h1 id="vendor-home-title">{{ vendor_first_name | default: 'Vendor' | escape }}, let’s get your company onboarded.</h1>
+          <p>Complete your registration and keep your company information current with Building Service 32BJ Benefit Funds.</p>
+          <div class="vd2-actions">
+            <a class="vd2-primary" href="#registration" data-vendor-workspace-view="registration">Continue registration <span aria-hidden="true">→</span></a>
+            <a class="vd2-secondary" href="#vendorRegistrationProgress">View my progress</a>
+          </div>
+        </div>
+
+        <aside class="vd2-status-card" aria-label="Current onboarding status">
+          <span class="vd2-eyebrow">Onboarding status</span>
+          <div class="vd2-status-body">
+            <div class="vd2-ring" id="vendorHeroProgressRing" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div><strong id="vendorHeroProgressNumber">0%</strong><small>Complete</small></div>
+            </div>
+            <div class="vd2-status-copy">
+              <strong id="vendorHeroStatus">Loading…</strong><span id="vendorHeroStepText">Checking your registration</span>
+              <div class="vd2-mini-track"><i id="vendorHeroProgressFill"></i></div>
+            </div>
+          </div>
+          <div class="vd2-next-row">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7" /></svg><span>Next up</span><strong id="vendorHeroNextStep">Company information</strong><a href="#registration" data-vendor-workspace-view="registration" aria-label="Open next registration step">›</a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="vd2-workspace" aria-label="Vendor onboarding overview">
+        <article class="vd2-card vd2-progress-card" id="vendorRegistrationProgress">
+          <div class="vd2-card-head">
+            <h2>Registration progress</h2>
+            <span id="vendorUpdatedMeta">Loading latest update</span>
+          </div>
+          <ol class="vd2-progress-steps" aria-label="Registration sections">
+            <li id="vendorSummaryStepCompany">
+              <span>1</span><strong>Company<br />Information</strong>
+            </li>
+            <li id="vendorSummaryStepAddress">
+              <span>2</span><strong>Address &amp;<br />Contact</strong>
+            </li>
+            <li id="vendorSummaryStepPayment">
+              <span>3</span><strong>Payment &amp;<br />Banking</strong>
+            </li>
+            <li id="vendorSummaryStepDocuments">
+              <span>4</span><strong>Documents &amp;<br />Agreements</strong>
+            </li>
+          </ol>
+          <div class="vd2-company-summary">
+            <div class="vd2-complete-line">
+              <span aria-hidden="true">✓</span>
+              <p id="vendorCompanyCompletionText">Checking company information</p>
+            </div>
+            <div class="vd2-company-body">
+              <div>
+                <h3 id="vendorCompanyName">Loading company…</h3>
+                <p id="vendorCompanySummary">We are securely loading your latest company details.</p>
+                <a id="vendorCompanyAction" href="#registration" data-vendor-workspace-view="registration">Review details</a>
+              </div>
+              <svg class="vd2-building-art" aria-hidden="true" viewBox="0 0 180 120">
+                <path fill="#e9f5fb" d="M48 108V30h58v78M107 108V48h39v60M32 108h128" />
+                <path stroke="#90cae3" stroke-width="5" d="M59 44h12m13 0h12M59 60h12m13 0h12M59 76h12m13 0h12M117 61h18m-18 16h18m-18 16h18" />
+                <circle fill="#53c386" cx="143" cy="87" r="24" />
+                <path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="m132 87 8 8 15-18" />
+              </svg>
+            </div>
+            <div class="vd2-info-strip">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14c-1.2-1.1-2-2.8-2-4.5a6 6 0 0 1 12 0c0 1.7-.8 3.4-2 4.5-.8.8-1 1.4-1 2H9c0-.6-.2-1.2-1-2Z" /></svg>
+              <p><strong>Your progress is saved</strong><small>You can return whenever an update is enabled for your registration.</small></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="vd2-middle-column">
+          <article class="vd2-card vd2-doc-card">
+            <div class="vd2-card-head">
+              <h2>Documents</h2>
+              <span class="vd2-count-pill" id="vendorDocumentCount">—</span>
+            </div>
+            <p id="vendorDocumentStatus">Checking documents linked to your registration.</p>
+            <div class="vd2-doc-summary">
+              <span class="vd2-icon-tile"
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg
+              ></span>
+              <div><strong id="vendorDocumentHeadline">Loading</strong><small>Uploaded to your vendor registration</small></div>
+            </div>
+            <a id="vendorDocumentAction" href="#documents" data-vendor-workspace-view="documents">View documents <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="vd2-card vd2-notifications" id="vendorNotificationsPanel" tabindex="-1">
+            <div class="vd2-card-head">
+              <h2>Notifications</h2>
+              <span id="vendorNotificationPanelBadge" class="vd2-count-pill" hidden>0</span>
+            </div>
+            <div id="vendorNotificationContent" class="vd2-notification-content" hidden></div>
+            <div id="vendorNotificationEmpty" class="vd2-empty-notification">
+              <span class="vd2-icon-tile"
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg
+              ></span>
+              <div><strong>No notifications yet</strong><small>Updates from the onboarding team will appear here.</small></div>
+            </div>
+            <span id="vendorNotificationMeta" class="vd2-notification-meta">Only notifications for your vendor account are shown.</span>
+          </article>
+        </div>
+
+        <div class="vd2-right-column">
+          <article class="vd2-card vd2-next-card">
+            <h2>Next step</h2>
+            <div class="vd2-next-detail">
+              <span class="vd2-next-icon"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 21s7-5.1 7-12A7 7 0 1 0 5 9c0 6.9 7 12 7 12Z" />
+                  <circle cx="12" cy="9" r="2.5" /></svg
+              ></span>
+              <div>
+                <strong id="vendorNextStepTitle">Checking your profile</strong>
+                <p id="vendorNextStepText">We are calculating which details need attention.</p>
+              </div>
+            </div>
+            <a id="vendorNextStepLink" href="#registration" data-vendor-workspace-view="registration"><span id="vendorNextStepActionText">Open registration</span></a>
+          </article>
+
+          <article class="vd2-card vd2-assistance-card">
+            <h2>Need assistance?</h2>
+            <p>Our onboarding specialists are ready to help.</p>
+            <a href="mailto:APSupport@32bjfunds.com"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-1-1.5 2a15 15 0 0 1-8.5-8.5L8 8Z" /></svg>APSupport@32bjfunds.com</a
+            >
+            <button class="portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">Contact support <span aria-hidden="true">→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <footer class="vd2-security-strip">
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5zM9 12l2 2 4-5" /></svg>
+          <p><strong>Your information is secure</strong><small>We use industry-standard security to protect your data.</small></p>
+        </div>
+        <div>
+          <span aria-hidden="true">▣</span>
+          <p><strong>Secure • Private • Trusted</strong><small>Your account controls which vendor information you can view.</small></p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- AGTRP120826++ Same-screen vendor workbench. The sidebar remains visible while the right side changes. -->
+    <section class="vd2-workbench" id="vendorWorkbench" aria-labelledby="vendorWorkbenchTitle" hidden>
+      <header class="vd2-workbench-header">
+        <div class="vd2-workbench-heading">
+          <button type="button" class="vd2-workbench-back" data-vendor-workspace-view="dashboard" aria-label="Return to dashboard">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <div>
+            <span class="vd2-eyebrow">Vendor workspace</span>
+            <h1 id="vendorWorkbenchTitle">Registration</h1>
+            <p id="vendorWorkbenchDescription">Review and update the vendor information available to your account.</p>
+          </div>
+        </div>
+        <div class="vd2-workbench-tabs" role="tablist" aria-label="Vendor registration workspace">
+          <button type="button" id="vendorRegistrationTab" role="tab" aria-selected="true" aria-controls="vendorRegistrationPanel" data-vendor-workspace-view="registration">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 12h6M10 16h6" /></svg><span>Vendor details</span>
+          </button>
+          <button type="button" id="vendorDocumentsTab" role="tab" aria-selected="false" aria-controls="vendorDocumentsPanel" data-vendor-workspace-view="documents">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg><span>Documents</span><b id="vendorWorkbenchDocumentCount">0</b>
+          </button>
+          <button type="button" id="vendorAccountTab" role="tab" aria-selected="false" aria-controls="vendorAccountPanel" data-vendor-workspace-view="account">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7" /></svg
+            ><span>Account</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="vd2-workbench-content">
+        <section class="vd2-workbench-panel vd2-registration-panel" id="vendorRegistrationPanel" role="tabpanel" aria-labelledby="vendorRegistrationTab">
+          <div class="vd2-iframe-loading" id="vendorRegistrationLoading" role="status">
+            <span></span>
+            <p>Loading your protected registration…</p>
+          </div>
+          <iframe id="vendorRegistrationFrame" title="Vendor registration form" loading="lazy" hidden></iframe>
+        </section>
+
+        <section class="vd2-workbench-panel vd2-documents-panel" id="vendorDocumentsPanel" role="tabpanel" aria-labelledby="vendorDocumentsTab" hidden>
+          <div class="vd2-document-access" id="vendorDocumentAccessMessage" role="status" aria-live="polite">
+            <span class="vd2-icon-tile"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg
+            ></span>
+            <div>
+              <strong>Checking document access</strong>
+              <p>We are loading the files linked to your vendor registration.</p>
+            </div>
+          </div>
+
+          <div class="vd2-document-manager-grid">
+            <section class="vd2-document-library" aria-labelledby="vendorDocumentLibraryTitle">
+              <div class="vd2-document-library-head">
+                <div>
+                  <span class="vd2-eyebrow">Vendor files</span>
+                  <h2 id="vendorDocumentLibraryTitle">Uploaded documents</h2>
+                </div>
+                <button type="button" id="vendorRefreshDocuments" aria-label="Refresh uploaded documents">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v6h-6" /></svg>
+                </button>
+              </div>
+              <div class="vd2-document-list" id="vendorDocumentList" aria-live="polite">
+                <div class="vd2-document-empty"><span></span><strong>Loading documents…</strong></div>
+              </div>
+            </section>
+
+            <section class="vd2-document-preview" aria-labelledby="vendorDocumentPreviewTitle">
+              <div class="vd2-document-preview-head">
+                <div>
+                  <span class="vd2-eyebrow">Preview</span>
+                  <h2 id="vendorDocumentPreviewTitle">Select a document</h2>
+                </div>
+                <a id="vendorDocumentDownload" href="#" download hidden>Download</a>
+              </div>
+              <div class="vd2-document-preview-stage" id="vendorDocumentPreviewStage">
+                <div class="vd2-preview-empty">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" /></svg><strong>Choose a file to preview</strong>
+                  <p>PDF and image files open here. Other supported files remain available to download.</p>
+                </div>
+              </div>
+              <div class="vd2-document-preview-actions" id="vendorDocumentPreviewActions" hidden>
+                <span id="vendorDocumentPreviewMeta"></span>
+                <button type="button" id="vendorDeleteDocument">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6" /></svg>Remove document
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <section class="vd2-document-upload" id="vendorDocumentUploadArea" aria-labelledby="vendorDocumentUploadTitle">
+            <div>
+              <span class="vd2-eyebrow">Add documents</span>
+              <h2 id="vendorDocumentUploadTitle">Upload to this vendor</h2>
+              <p>Add up to 10 PDF files. Maximum 3 MB per file.</p>
+            </div>
+            <div class="vd2-document-upload-controls">
+              <label for="vendorWorkspaceDocumentType"
+                >Document type<select id="vendorWorkspaceDocumentType">
+                  <option value="">Select document type</option>
+                  <option value="W-9 / W-8">W-9 / W-8</option>
+                  <option value="GST Certificate">GST Certificate</option>
+                  <option value="PAN Copy">PAN Copy</option>
+                  <option value="Bank Proof / Void Cheque">Bank Proof / Void Cheque</option>
+                  <option value="Tax Certificate">Tax Certificate</option>
+                  <option value="Supporting Documents">Supporting Documents</option>
+                </select></label
+              >
+              <label class="vd2-file-picker" for="vendorWorkspaceFiles"
+                ><span><strong>Add files</strong><small id="vendorWorkspaceFileSummary">No files queued</small></span
+                ><input type="file" id="vendorWorkspaceFiles" multiple accept=".pdf,application/pdf"
+              /></label>
+              <button type="button" id="vendorWorkspaceUploadButton" disabled>Upload all and submit</button>
+            </div>
+            <div class="vd2-upload-queue" id="vendorWorkspaceFileQueue" aria-live="polite" hidden></div>
+            <p class="vd2-document-feedback" id="vendorDocumentFeedback" role="status" aria-live="polite" hidden></p>
+          </section>
+        </section>
+
+        <section class="vd2-workbench-panel vd2-account-panel" id="vendorAccountPanel" role="tabpanel" aria-labelledby="vendorAccountTab" hidden>
+          <div class="vd2-account-hero">
+            <span class="vd2-account-avatar" aria-hidden="true">{{ user.fullname | slice: 0, 1 | default: 'V' | escape }}</span>
+            <div>
+              <span class="vd2-eyebrow">Protected vendor account</span>
+              <h2>{{ user.fullname | default: 'Vendor user' | escape }}</h2>
+              <p>{{ user.emailaddress1 | escape }}</p>
+            </div>
+            <span class="vd2-account-security"
+              ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5zM9 12l2 2 4-5" /></svg>Signed in securely</span
+            >
+          </div>
+
+          <div class="vd2-account-grid">
+            <section class="vd2-account-card" aria-labelledby="vendorAccountIdentityTitle">
+              <span class="vd2-account-card-icon"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c.7-5 3.4-7 8-7s7.3 2 8 7" /></svg
+              ></span>
+              <div class="vd2-account-card-heading">
+                <span class="vd2-eyebrow">Identity</span>
+                <h3 id="vendorAccountIdentityTitle">Account details</h3>
+                <p>These details identify the person signed in to this portal.</p>
+              </div>
+              <dl class="vd2-account-details">
+                <div>
+                  <dt>Name</dt>
+                  <dd>{{ user.fullname | default: 'Vendor user' | escape }}</dd>
+                </div>
+                <div>
+                  <dt>Sign-in email</dt>
+                  <dd>{{ user.emailaddress1 | escape }}</dd>
+                </div>
+                <div>
+                  <dt>Account type</dt>
+                  <dd>Vendor portal user</dd>
+                </div>
+              </dl>
+              <p class="vd2-account-note">Company, banking, and document information is stored only with your vendor registration—not in this account profile.</p>
+            </section>
+
+            <section class="vd2-account-card" aria-labelledby="vendorAccountSecurityTitle">
+              <span class="vd2-account-card-icon"
+                ><svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="5" y="10" width="14" height="11" rx="2" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg
+              ></span>
+              <div class="vd2-account-card-heading">
+                <span class="vd2-eyebrow">Sign-in security</span>
+                <h3 id="vendorAccountSecurityTitle">Password &amp; access</h3>
+                <p>Password handling stays inside the protected sign-in flow.</p>
+              </div>
+              <div class="vd2-account-actions"><a class="is-primary" href="/Account/Login/ForgotPassword">Reset password</a><a href="{% if website.adx_partialurl %}/{{ website.adx_partialurl }}{% endif %}{{ website.sign_out_url_substitution }}">Sign out</a></div>
+              <p class="vd2-account-note">The vendor workspace never reads or stores your password.</p>
+            </section>
+
+            <section class="vd2-account-card vd2-account-vendor-card" aria-labelledby="vendorAccountVendorTitle">
+              <span class="vd2-account-card-icon"
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V8h7v13M13 21V3h7v18M2 21h20M7 12h1m-1 4h1m9-9h1m-1 4h1m-1 4h1" /></svg
+              ></span>
+              <div class="vd2-account-card-heading">
+                <span class="vd2-eyebrow">Registration link</span>
+                <h3 id="vendorAccountVendorTitle">Linked vendor</h3>
+                <p id="vendorAccountVendorMessage">Checking the vendor registration linked to this account.</p>
+              </div>
+              <dl class="vd2-account-details">
+                <div>
+                  <dt>Company</dt>
+                  <dd id="vendorAccountCompany">Loading…</dd>
+                </div>
+                <div>
+                  <dt>Status</dt>
+                  <dd id="vendorAccountStatus">Loading…</dd>
+                </div>
+                <div>
+                  <dt>Available actions</dt>
+                  <dd id="vendorAccountAccess">Checking access…</dd>
+                </div>
+              </dl>
+              <button type="button" data-vendor-workspace-view="registration">Open vendor details <span aria-hidden="true">→</span></button>
+            </section>
+
+            <section class="vd2-account-card vd2-account-help-card" aria-labelledby="vendorAccountHelpTitle">
+              <span class="vd2-account-card-icon"
+                ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z" /></svg
+              ></span>
+              <div class="vd2-account-card-heading">
+                <span class="vd2-eyebrow">Account help</span>
+                <h3 id="vendorAccountHelpTitle">Need assistance?</h3>
+                <p>Use support when your sign-in identity or vendor link needs attention.</p>
+              </div>
+              <div class="vd2-account-contact"><a href="mailto:APSupport@32bjfunds.com">APSupport@32bjfunds.com</a><span>Monday–Friday, 9:00 AM–5:00 PM</span></div>
+              <button type="button" class="portal-support-trigger" aria-haspopup="dialog" aria-controls="portalSupportDialog">Contact support <span aria-hidden="true">→</span></button>
+            </section>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- AGTRP120826-- -->
+  </main>
+</div>
+{% else %}
+<div class="vl2-landing">
+  <section class="vl2-hero" aria-labelledby="vendor-home-title">
+    <div class="vl2-hero-copy">
+      <span class="vl2-eyebrow">Welcome</span>
+      <h1 id="vendor-home-title">Welcome to<br />Vendor Onboarding</h1>
+      <p>A secure and guided registration experience for vendors partnering with the Building Service 32BJ Benefit Funds.</p>
+      <div class="vl2-actions">
+        <a class="vl2-primary" href="/Account/Login/Register?returnUrl=%2F">Start Registration <span aria-hidden="true">→</span></a>
+        <a class="vl2-secondary" href="/SignIn?returnUrl=%2F">Sign In <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="vl2-trust" aria-label="Portal security features">
+        <span
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z" /></svg>Secure &amp; Trusted</span
+        >
+        <span
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg
+          >Your data is protected</span
+        >
+        <span
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 3 3 5-6" /></svg
+          >Guided every step</span
+        >
+      </div>
+    </div>
+
+    <div class="vl2-illustration" aria-label="Vendor registration journey illustration">
+      <svg class="vl2-city" aria-hidden="true" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="vl2bg" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#dff4ff" />
+            <stop offset="1" stop-color="#f8fdff" />
+          </linearGradient>
+          <linearGradient id="vl2glass" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#b8e5f8" />
+            <stop offset="1" stop-color="#5ab4dd" />
+          </linearGradient>
+        </defs>
+        <path fill="url(#vl2bg)" d="M0 0h900v430H0z" />
+        <g fill="#fff" opacity=".9">
+          <path d="M110 75c20-27 59-25 75 3 25-11 52 3 59 25H68c5-17 20-28 42-28Z" />
+          <path d="M670 66c22-30 64-27 79 5 30-14 64 2 70 30H623c4-23 21-35 47-35Z" />
+        </g>
+        <g opacity=".55">
+          <path fill="#b9e5f6" d="M300 285V111h70v174M382 285V148h55v137M448 285V86h91v199M551 285V133h58v152M621 285V97h77v188M711 285V158h60v127" />
+          <path fill="url(#vl2glass)" d="M477 285V132h164v153z" />
+          <path fill="#fff" d="M491 150h136v12H491zm0 33h136v12H491zm0 33h136v12H491zm0 33h136v12H491z" />
+        </g>
+        <g fill="#62bc79">
+          <circle cx="284" cy="274" r="25" />
+          <circle cx="329" cy="275" r="31" />
+          <circle cx="705" cy="273" r="29" />
+          <circle cx="753" cy="277" r="35" />
+          <circle cx="810" cy="280" r="26" />
+        </g>
+        <path fill="#d9eef7" d="M0 310c125-27 238-12 353 14 112 25 264 25 547-21v127H0z" />
+        <path fill="none" stroke="#147cca" stroke-width="3" stroke-dasharray="7 8" d="M80 315c88-105 144-5 230-44s109 79 205 78 188-72 303-2" />
+        <g fill="#137ac3">
+          <circle cx="80" cy="315" r="6" />
+          <circle cx="310" cy="271" r="6" />
+          <circle cx="515" cy="349" r="6" />
+          <circle cx="818" cy="347" r="6" />
+        </g>
+      </svg>
+      <article class="vl2-journey-card vl2-card-one">
+        <b>1</b>
+        <div><strong>Create Account</strong><small>Set up your profile</small></div>
+      </article>
+      <article class="vl2-journey-card vl2-card-two">
+        <b>2</b>
+        <div><strong>Company Info</strong><small>Tell us about your company</small></div>
+      </article>
+      <article class="vl2-journey-card vl2-card-three">
+        <b>3</b>
+        <div><strong>Submit Documents</strong><small>Upload requested files</small></div>
+      </article>
+      <article class="vl2-ready-card"><span aria-hidden="true">✓</span><strong>Ready for Review</strong><small>Your completed registration goes to the onboarding team.</small></article>
+    </div>
+  </section>
+
+  <section class="vl2-benefits" id="requirements" aria-label="Vendor onboarding benefits">
+    <article>
+      <span class="is-blue"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5zM9 12l2 2 4-5" /></svg
+      ></span>
+      <div>
+        <h2>Secure registration</h2>
+        <p>Your information is handled through a protected vendor account.</p>
+      </div>
+    </article>
+    <article>
+      <span class="is-green"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v6h-6" /></svg
+      ></span>
+      <div>
+        <h2>Track progress</h2>
+        <p>See which onboarding sections have information recorded.</p>
+      </div>
+    </article>
+    <article>
+      <span class="is-purple"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17V10m-3 3 3-3 3 3" /></svg
+      ></span>
+      <div>
+        <h2>Upload documents easily</h2>
+        <p>Submit requested supporting documents when access is enabled.</p>
+      </div>
+    </article>
+    <article>
+      <span class="is-orange"
+        ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z" /></svg
+      ></span>
+      <div>
+        <h2>Get support anytime</h2>
+        <p>Contact Employer Services when you need onboarding assistance.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="vl2-process" id="how-it-works" aria-labelledby="vendor-process-title">
+    <header>
+      <h2 id="vendor-process-title">How it works</h2>
+      <p>A simple, step-by-step process to complete vendor onboarding.</p>
+    </header>
+    <ol>
+      <li>
+        <b>1</b
+        ><span
+          ><svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="10" cy="8" r="3" />
+            <path d="M4 20c.4-4 2.5-6 6-6 2.2 0 4 .8 5 2M18 8v6M15 11h6" /></svg
+        ></span>
+        <div><strong>Create account</strong><small>Set up the protected account used to access your registration.</small></div>
+      </li>
+      <li>
+        <b>2</b
+        ><span
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V8h7v13M13 21V3h7v18M2 21h20M7 12h1m-1 4h1m9-9h1m-1 4h1m-1 4h1" /></svg
+        ></span>
+        <div><strong>Complete company information</strong><small>Provide the required company, address, and payment details.</small></div>
+      </li>
+      <li>
+        <b>3</b
+        ><span
+          ><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M12 17V10m-3 3 3-3 3 3" /></svg
+        ></span>
+        <div><strong>Submit documents</strong><small>Upload requested documents through the separate document section.</small></div>
+      </li>
+    </ol>
+  </section>
+
+  <footer class="vl2-footer">
+    <div class="vl2-footer-grid">
+      <section>
+        <div class="vl2-footer-brand">
+          <img src="/32bj-benefit-funds-logo.png" width="44" height="44" alt="" /><span><strong>Vendor Onboarding</strong><small>Building Service 32BJ Benefit Funds</small></span>
+        </div>
+        <p>A secure vendor registration experience built for transparency and lasting partnerships.</p>
+      </section>
+      <nav aria-label="Quick links">
+        <h2>Quick links</h2>
+        <a href="/">Overview</a><a href="#how-it-works">How it works</a><a href="#requirements">Requirements</a><button class="portal-support-trigger" type="button" aria-haspopup="dialog" aria-controls="portalSupportDialog">Support</button>
+      </nav>
+      <section>
+        <h2>Help &amp; contact</h2>
+        <a href="mailto:APSupport@32bjfunds.com">APSupport@32bjfunds.com</a><span>Monday–Friday, 9:00 AM–5:00 PM</span>
+      </section>
+      <section>
+        <h2>Trust &amp; policies</h2>
+        <a href="https://32bjfundsemployer.org/contact-us/" target="_blank" rel="noopener">Official support</a><a href="/Account/Login/ForgotPassword">Reset password</a>
+      </section>
+    </div>
+    <div class="vl2-footer-meta"><span>© {{ 'now' | date: '%Y' }} Building Service 32BJ Benefit Funds. All rights reserved.</span><span>Secure &nbsp; • &nbsp; Private &nbsp; • &nbsp; Trusted</span></div>
+  </footer>
+</div>
+{% endif %}
+<div class="row sectionBlockLayout text-start" style="display: flex; flex-wrap: wrap; margin: 0px; min-height: auto; padding: 8px;">
+  <div class="container" style="padding: 0px; display: flex; flex-wrap: wrap;"><div class="col-lg-12 columnBlockLayout" style="flex-grow: 1; display: flex; flex-direction: column; min-width: 250px;"></div></div>
+</div>

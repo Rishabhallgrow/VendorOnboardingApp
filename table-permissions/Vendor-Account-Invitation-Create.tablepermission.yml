@@ -1,0 +1,13 @@
+adx_append: false
+adx_appendto: false
+adx_create: true
+adx_delete: false
+adx_entitylogicalname: agt_vendorinvitation
+adx_entityname: Vendor Account Invitation Create
+adx_entitypermission_webrole:
+- 46b5be02-05ad-45e7-b9a9-4477a152ac7a
+- a3cb53be-6b92-4f21-978d-bcc92a3b03de
+adx_entitypermissionid: 1f556f43-9a68-4ac0-b394-463dcc2c87a1
+adx_read: false
+adx_scope: 756150000
+adx_write: false

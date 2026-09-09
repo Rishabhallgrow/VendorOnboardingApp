@@ -1,0 +1,14 @@
+adx_append: true
+adx_appendto: false
+adx_create: true
+adx_delete: true
+adx_entitylogicalname: annotation
+adx_entityname: Vendor Registration Attachments
+adx_entitypermission_webrole:
+- 46b5be02-05ad-45e7-b9a9-4477a152ac7a
+adx_entitypermissionid: 33c58332-b205-4213-bf5c-105dd009d81f
+adx_parententitypermission: 1208193f-b5dd-4b08-9fff-2998aa4205d0
+adx_parentrelationship: agt_vendor_Annotations
+adx_read: true
+adx_scope: 756150003
+adx_write: true

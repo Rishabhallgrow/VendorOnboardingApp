@@ -1,0 +1,12 @@
+adx_append: true
+adx_appendto: true
+adx_create: true
+adx_delete: false
+adx_entitylogicalname: annotation
+adx_entityname: Vendor Attachment Create
+adx_entitypermission_webrole:
+- 46b5be02-05ad-45e7-b9a9-4477a152ac7a
+adx_entitypermissionid: 4e5a3d8f-dc8a-4b11-93cb-79964646234d
+adx_read: false
+adx_scope: 756150000
+adx_write: true

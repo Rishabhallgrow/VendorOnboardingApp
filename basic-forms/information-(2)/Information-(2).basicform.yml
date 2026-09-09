@@ -1,0 +1,27 @@
+adx_associatecurrentportaluser: false
+adx_attachfile: true
+adx_attachfileacceptextensions: .pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png
+adx_attachfileallowmultiple: true
+adx_attachfilelabel: Supporting documents
+adx_attachfilemaxsize: 3072
+adx_attachfilerequired: true
+adx_attachfilerestrictaccept: true
+adx_attachfilesaveoption: 756150000
+adx_attachfilestoragelocation: 756150000
+adx_captcharequired: false
+adx_containername: ''
+adx_entityformid: 7395332d-7b06-467b-98ec-a0cf6988c7d8
+adx_entityname: agt_vendor
+adx_entitypermissionsenabled: true
+adx_formname: Information
+adx_hideformonsuccess: true
+adx_maximumnooffiles: 10
+adx_mode: 100000000
+adx_name: Information (2)
+adx_onsuccess: 756150000
+adx_redirectwebpage: 
+adx_showcaptchaforauthenticatedusers: false
+adx_storageaccountname: ''
+adx_submitbuttonbusytext: Submitting registration...
+adx_submitbuttontext: Submit Registration
+adx_targetentityportaluserlookupattribute: ''
