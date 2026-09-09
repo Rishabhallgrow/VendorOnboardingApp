@@ -20,6 +20,10 @@
     var documentsLoading = false;
     var activeDocumentObjectUrl = '';
     var workspaceUploadQueue = [];
+    // AGTRP090926++ Note ids the vendor has marked for removal. Nothing is deleted from
+    // Dataverse until Update and submit is pressed. See the wrapper block below.
+    var pendingDocumentRemovals = [];
+    // AGTRP090926--
 
     function requiredConfigurationIsAvailable() {
         var requiredValues = [
@@ -1345,6 +1349,227 @@
             renderAccountVendor();
         }
     }
+
+    // AGTRP090926++ Document section: staged removal, and one button for both rounds.
+    //
+    // WHY. Remove document used to DELETE the Note the moment it was confirmed. So when AP reopened
+    // the document section for a correction, the vendor removed a file, the file vanished, and then
+    // nothing else happened: the submit button only enabled when new files were queued, and
+    // agt_documentedit stayed true, so the record never locked and AP was never told.
+    //
+    // WHAT CHANGES. Remove now only MARKS the document. Nothing leaves Dataverse until the vendor
+    // presses the same submit button, which reads "Update and submit" once the vendor already has
+    // documents. That one click deletes the marked Notes, uploads anything queued, and then runs the
+    // identical tail the first-time upload runs: agt_documentedit -> false, the submission flow
+    // notification, and the confirmation dialog. Internally nothing about the upload path moved.
+    //
+    // HOW. Every change is additive. The four existing functions are captured into base variables
+    // and wrapped, so not one line of their original bodies is edited, reordered or deleted. This
+    // block sits directly above the $(function () { ... }) registration on purpose: the wrappers must
+    // exist before the click handlers below bind to them.
+
+    var DOC_SUBMIT_LABEL_FIRST = 'Upload all and submit';
+    var DOC_SUBMIT_LABEL_UPDATE = 'Update and submit';
+    var DOC_REMOVE_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/></svg>';
+    var DOC_UNDO_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14H7"/></svg>';
+    var documentSubmitBusy = false;
+
+    function normalizeDocumentId(value) {
+        return String(value || '').replace(/[{}]/g, '').toLowerCase();
+    }
+
+    function documentIsMarkedForRemoval(documentRow) {
+        var id = normalizeDocumentId(documentRow && documentRow[noteConfig.idField]);
+        return !!id && pendingDocumentRemovals.indexOf(id) >= 0;
+    }
+
+    function vendorCanChangeDocuments() {
+        return !!(currentVendorRecord &&
+            isVendorRegistrationComplete(currentVendorRecord) &&
+            currentVendorRecord[vendorConfig.documentEditField] === true);
+    }
+
+    // A mark only means anything while the Note is still in the library. Drop marks for rows that
+    // are gone (already deleted, or a different vendor loaded), otherwise a stale id would keep the
+    // submit button enabled with nothing left to do.
+    function reconcilePendingRemovals() {
+        var liveIds = currentDocuments.map(function (row) { return normalizeDocumentId(row[noteConfig.idField]); });
+        pendingDocumentRemovals = pendingDocumentRemovals.filter(function (id) { return liveIds.indexOf(id) >= 0; });
+    }
+
+    // First round reads "Upload all and submit". Every later round - which is the only time a vendor
+    // has something to remove - reads "Update and submit".
+    function documentSubmitIsUpdateRound() {
+        return pendingDocumentRemovals.length > 0 || currentDocuments.length > 0;
+    }
+
+    function decorateDocumentRemovalMarks() {
+        var list = document.getElementById('vendorDocumentList');
+        if (!list) return;
+        Array.prototype.forEach.call(list.querySelectorAll('.vd2-document-row'), function (row) {
+            var id = normalizeDocumentId(row.getAttribute('data-document-id'));
+            var marked = !!id && pendingDocumentRemovals.indexOf(id) >= 0;
+            row.classList.toggle('is-pending-removal', marked);
+            var action = row.querySelector('.vd2-document-row-action');
+            if (action) action.textContent = marked ? 'Marked for removal' : 'Preview';
+        });
+    }
+
+    function updateDocumentRemoveButton() {
+        var button = document.getElementById('vendorDeleteDocument');
+        if (!button) return;
+        var marked = documentIsMarkedForRemoval(selectedDocument);
+        button.setAttribute('data-removal-marked', marked ? 'true' : 'false');
+        button.innerHTML = marked ? DOC_UNDO_ICON + 'Undo remove' : DOC_REMOVE_ICON + 'Remove document';
+    }
+
+    // Relabels the submit button and adds the one case the base rule does not know about: a vendor
+    // who only removed a file, and queued nothing, must still be able to submit. Every other
+    // condition the base function applies is mirrored here rather than bypassed.
+    function applyDocumentSubmitState() {
+        var button = document.getElementById('vendorWorkspaceUploadButton');
+        if (!button || documentSubmitBusy) return;
+        button.textContent = documentSubmitIsUpdateRound() ? DOC_SUBMIT_LABEL_UPDATE : DOC_SUBMIT_LABEL_FIRST;
+        if (!pendingDocumentRemovals.length || !vendorCanChangeDocuments()) return;
+        var typeSelect = document.getElementById('vendorWorkspaceDocumentType');
+        var uploadRunning = workspaceUploadQueue.some(function (item) { return item.status === 'uploading'; });
+        var filesReady = getWorkspaceFiles().length > 0 &&
+            workspaceUploadQueue.some(function (item) { return item.status !== 'success'; });
+        if (uploadRunning) return;
+        if (filesReady && !(typeSelect && typeSelect.value)) return;
+        button.disabled = false;
+    }
+
+    function refreshDocumentRemovalUi() {
+        decorateDocumentRemovalMarks();
+        updateDocumentRemoveButton();
+        applyDocumentSubmitState();
+    }
+
+    // Replaces the old immediate delete. The Note is untouched here; only the mark moves.
+    function toggleDocumentRemovalMark() {
+        if (!selectedDocument || !vendorCanChangeDocuments()) return;
+        var id = normalizeDocumentId(selectedDocument[noteConfig.idField]);
+        if (!id) return;
+        var position = pendingDocumentRemovals.indexOf(id);
+        if (position >= 0) {
+            pendingDocumentRemovals.splice(position, 1);
+            setDocumentFeedback('Removal cancelled. This document stays on your vendor record.', 'neutral');
+        } else {
+            pendingDocumentRemovals.push(id);
+            setDocumentFeedback('Marked for removal. Click ' + DOC_SUBMIT_LABEL_UPDATE + ' to apply your changes.', 'neutral');
+        }
+        updateWorkspaceUploadAvailability();
+    }
+
+    // Deletes the marked Notes one at a time. A row that is already gone counts as removed; anything
+    // else stops the run and keeps the remaining marks so the vendor can retry without re-marking.
+    async function deleteMarkedDocuments() {
+        var removed = 0;
+        while (pendingDocumentRemovals.length) {
+            var noteId = pendingDocumentRemovals[0];
+            try {
+                await apiRequest({ type: 'DELETE', url: '/_api/' + noteConfig.entitySet + '(' + noteId + ')' });
+            } catch (removalError) {
+                if (getApiStatus(removalError) !== 404) throw removalError;
+            }
+            pendingDocumentRemovals.shift();
+            removed += 1;
+        }
+        return removed;
+    }
+
+    var baseRenderDocumentList = renderDocumentList;
+    renderDocumentList = function () {
+        baseRenderDocumentList();
+        reconcilePendingRemovals();
+        decorateDocumentRemovalMarks();
+    };
+
+    var baseUpdateWorkspaceUploadAvailability = updateWorkspaceUploadAvailability;
+    updateWorkspaceUploadAvailability = function () {
+        baseUpdateWorkspaceUploadAvailability();
+        refreshDocumentRemovalUi();
+    };
+
+    var baseRemoveSelectedDocument = removeSelectedDocument;
+    removeSelectedDocument = function () { return toggleDocumentRemovalMark(); };
+
+    var baseUploadWorkspaceDocuments = uploadWorkspaceDocuments;
+    uploadWorkspaceDocuments = async function () {
+        // No marks means this is the first-time upload, which is left exactly as it was.
+        if (!pendingDocumentRemovals.length) return baseUploadWorkspaceDocuments();
+
+        var button = document.getElementById('vendorWorkspaceUploadButton');
+        var type = document.getElementById('vendorWorkspaceDocumentType');
+        var queuedFiles = workspaceUploadQueue.some(function (item) { return item.status !== 'success'; });
+        if (!vendorCanChangeDocuments() || !currentVendorId) return;
+
+        // Guard, not a request: removing every file and submitting would lock the vendor out with an
+        // empty document set and no way back except AP reopening the section again.
+        if (!queuedFiles && pendingDocumentRemovals.length >= currentDocuments.length) {
+            setDocumentFeedback('At least one document must stay on the record. Add a replacement file before you submit.', 'error');
+            return;
+        }
+        if (queuedFiles && !(type && type.value)) {
+            setDocumentFeedback('Choose a document type for the files you added.', 'error');
+            return;
+        }
+
+        documentSubmitBusy = true;
+        if (button) {
+            button.disabled = true;
+            button.textContent = 'Removing…';
+        }
+        setDocumentFeedback('Removing the documents you marked…', 'neutral');
+        try {
+            await deleteMarkedDocuments();
+        } catch (removalError) {
+            var removalStatus = getApiStatus(removalError);
+            setDocumentFeedback('The marked documents could not be removed. Refresh and retry, or contact support.' + (removalStatus ? ' Reference: DOC-' + removalStatus + '.' : ''), 'error');
+            console.error('Vendor document removal failed.', removalError);
+            documentSubmitBusy = false;
+            try { await loadVendorDocuments(); } catch (refreshError) { console.warn('Document refresh after a failed removal did not complete.', refreshError); }
+            updateDocumentAccessUI();
+            return;
+        }
+        documentSubmitBusy = false;
+
+        // Files queued as well: hand straight back to the untouched upload routine, which already
+        // writes the flag, notifies the flow and shows the dialog.
+        if (queuedFiles) {
+            clearDocumentPreview();
+            return baseUploadWorkspaceDocuments();
+        }
+
+        // Removals only. Mirror the tail of uploadWorkspaceDocuments exactly so the lock, the
+        // notification and the dialog behave the same way in both rounds.
+        try {
+            var flagUpdate = {};
+            flagUpdate[vendorConfig.documentEditField] = false;
+            await apiRequest({
+                type: 'PATCH',
+                url: '/_api/' + vendorConfig.entitySet + '(' + currentVendorId + ')',
+                contentType: 'application/json',
+                data: JSON.stringify(flagUpdate)
+            });
+            currentVendorRecord[vendorConfig.documentEditField] = false;
+            if (type) type.value = '';
+            clearDocumentPreview();
+            setDocumentFeedback('Your document changes are submitted. You will be updated for further process.', 'success');
+            notifySubmissionFlow();
+            showSubmittedDialog();
+            await loadVendorDocuments();
+            updateDocumentAccessUI();
+        } catch (submitError) {
+            var submitStatus = getApiStatus(submitError);
+            setDocumentFeedback('The documents were removed but the update could not be submitted. Refresh and retry, or contact support.' + (submitStatus ? ' Reference: DOC-' + submitStatus + '.' : ''), 'error');
+            console.error('Vendor document update submit failed.', submitError);
+            try { await loadVendorDocuments(); } catch (refreshError) { console.warn('Document refresh after a failed update did not complete.', refreshError); }
+            updateDocumentAccessUI();
+        }
+    };
+    // AGTRP090926--
 
     $(function () {
         if (!document.getElementById('vendorDashboardRoot') || !window.webapi) return;

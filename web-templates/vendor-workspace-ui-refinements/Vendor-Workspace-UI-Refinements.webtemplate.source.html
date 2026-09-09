@@ -664,6 +664,53 @@
       padding: 12px !important;
     }
   }
+
+  /* AGTRP090926++ Document removal is now staged, so the Remove button has an on state and the
+     library rows have a marked state. Presentation only - the behaviour lives in the Home page
+     Custom JavaScript.
+
+     The dark-text complaint is a cascade fault, not a colour choice. customtheme.css already turns
+     the pressed button red with white text at .vd2-document-preview-actions button[data-confirming],
+     but the ID-scoped colour further up this file outranks it, so the label stayed dark red on a red
+     fill and read as almost black. Restating the colour at ID specificity here fixes it, and the
+     rule covers the old data-confirming attribute too in case anything still sets it. */
+  #vendorDashboardRoot .vd2-document-preview-actions button[data-removal-marked="true"],
+  #vendorDashboardRoot .vd2-document-preview-actions button[data-confirming="true"] {
+    border-color: #b42318 !important;
+    color: #fff !important;
+    background: #b42318 !important;
+  }
+
+  /* The icon inherits stroke: currentColor from the theme, so it turns white with the label. */
+  #vendorDashboardRoot .vd2-document-preview-actions button[data-removal-marked="true"] svg,
+  #vendorDashboardRoot .vd2-document-preview-actions button[data-confirming="true"] svg {
+    stroke: #fff !important;
+  }
+
+  /* A row waiting to be removed: struck through and muted, so it is obvious the file is still there
+     and will only go when the vendor presses Update and submit. */
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal {
+    border-color: #f0c8c4 !important;
+    background: #fdf4f3 !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal .vd2-document-row-copy strong {
+    color: #a7332b !important;
+    text-decoration: line-through !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal .vd2-document-row-copy small {
+    color: #a7332b !important;
+  }
+
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal .vd2-document-row-action,
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal:hover .vd2-document-row-action,
+  #vendorDashboardRoot .vd2-document-row.is-pending-removal.is-selected .vd2-document-row-action {
+    border-color: #e2b8b4 !important;
+    color: #a7332b !important;
+    background: #fff !important;
+  }
+  /* AGTRP090926-- */
 </style>
 <script>
   (function () {

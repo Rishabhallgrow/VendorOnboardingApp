@@ -453,9 +453,164 @@
 </div>
 {% else %}
 <div class="vl2-landing">
+    <style id="vl2LandingRefine">
+      /* AGTRP090926++ Landing page presentation only.
+
+         This block lives inside the anonymous branch of this page, so it cannot reach the signed-in
+         workspace at all. It overrides customtheme.css rather than editing it, and every layout
+         rule is held above 900px so the existing mobile breakpoints keep working untouched.
+
+         The hero looked wrong because .vl2-hero-copy carries
+         padding-left: max(40px, calc((100vw - 1440px) / 2 + 58px)), which resolves to 298px at
+         1920px wide. Inside a .78fr column that left the H1 just 417px of measure, so
+         "Welcome to Vendor Onboarding" broke over three lines while 1162px of illustration sat
+         beside it. Moving the page gutter onto the grid container and evening the two columns
+         gives the heading a proper measure and puts the hero back inside one screen. */
+
+      @media (min-width: 901px) {
+        .vl2-landing .vl2-hero {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr) !important;
+          min-height: 0 !important;
+          align-items: center !important;
+          padding-left: max(28px, calc((100vw - 1380px) / 2)) !important;
+        }
+
+        .vl2-landing .vl2-hero-copy {
+          padding: 34px 46px 34px 0 !important;
+        }
+
+        .vl2-landing .vl2-hero h1 {
+          font-size: clamp(34px, 3.05vw, 50px) !important;
+        }
+
+        .vl2-landing .vl2-hero-copy > p {
+          max-width: 500px !important;
+        }
+
+        .vl2-landing .vl2-illustration {
+          min-height: 400px !important;
+        }
+      }
+
+      /* ---------- Motion. Same palette, nothing new introduced. ---------- */
+
+      @keyframes vl2Rise {
+        from { opacity: 0; translate: 0 18px; }
+        to   { opacity: 1; translate: 0 0; }
+      }
+
+      @keyframes vl2Fade {
+        from { opacity: 0; }
+        to   { opacity: 1; }
+      }
+
+      /* translate is used instead of transform so the cards keep the slight rotation the
+         theme gives them - the two properties compose instead of overwriting each other. */
+      @keyframes vl2Float {
+        0%, 100% { translate: 0 0; }
+        50%      { translate: 0 -7px; }
+      }
+
+      @keyframes vl2Journey {
+        to { stroke-dashoffset: -300; }
+      }
+
+      @keyframes vl2Ping {
+        0%   { box-shadow: 0 0 0 0 rgba(50, 183, 122, .45); }
+        70%  { box-shadow: 0 0 0 12px rgba(50, 183, 122, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(50, 183, 122, 0); }
+      }
+
+      .vl2-landing .vl2-eyebrow,
+      .vl2-landing .vl2-hero h1,
+      .vl2-landing .vl2-hero-copy > p,
+      .vl2-landing .vl2-actions,
+      .vl2-landing .vl2-trust {
+        animation: vl2Rise .62s cubic-bezier(.22, .68, .35, 1) both;
+      }
+
+      .vl2-landing .vl2-eyebrow        { animation-delay: .04s !important; }
+      .vl2-landing .vl2-hero h1        { animation-delay: .12s !important; }
+      .vl2-landing .vl2-hero-copy > p  { animation-delay: .22s !important; }
+      .vl2-landing .vl2-actions        { animation-delay: .32s !important; }
+      .vl2-landing .vl2-trust          { animation-delay: .42s !important; }
+
+      .vl2-landing .vl2-city {
+        animation: vl2Fade .9s ease both;
+      }
+
+      /* The dashed route already exists in the artwork; this just sets it moving. */
+      .vl2-landing .vl2-city path[stroke-dasharray] {
+        animation: vl2Journey 9s linear infinite;
+      }
+
+      .vl2-landing .vl2-journey-card,
+      .vl2-landing .vl2-ready-card {
+        animation:
+          vl2Rise .7s cubic-bezier(.22, .68, .35, 1) both,
+          vl2Float 6s ease-in-out infinite;
+      }
+
+      .vl2-landing .vl2-card-one   { animation-delay: .40s, 1.2s !important; }
+      .vl2-landing .vl2-card-two   { animation-delay: .52s, 1.6s !important; }
+      .vl2-landing .vl2-card-three { animation-delay: .64s, 2.0s !important; }
+      .vl2-landing .vl2-ready-card { animation-delay: .28s, 0.9s !important; }
+
+      .vl2-landing .vl2-ready-card > span {
+        animation: vl2Ping 3.2s ease-out 1.4s infinite;
+      }
+
+      .vl2-landing .vl2-benefits article {
+        animation: vl2Rise .6s cubic-bezier(.22, .68, .35, 1) both;
+        transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+      }
+
+      .vl2-landing .vl2-benefits article:nth-child(1) { animation-delay: .50s !important; }
+      .vl2-landing .vl2-benefits article:nth-child(2) { animation-delay: .58s !important; }
+      .vl2-landing .vl2-benefits article:nth-child(3) { animation-delay: .66s !important; }
+      .vl2-landing .vl2-benefits article:nth-child(4) { animation-delay: .74s !important; }
+
+      .vl2-landing .vl2-benefits article:hover {
+        border-color: #b7d8ef !important;
+        box-shadow: 0 10px 24px rgba(24, 61, 89, .10) !important;
+        transform: translateY(-3px) !important;
+      }
+
+      .vl2-landing .vl2-actions a {
+        transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+      }
+
+      .vl2-landing .vl2-primary:hover {
+        box-shadow: 0 12px 26px rgba(0, 109, 175, .28) !important;
+        transform: translateY(-2px) !important;
+      }
+
+      .vl2-landing .vl2-secondary:hover {
+        background: #f2f9ff !important;
+        transform: translateY(-2px) !important;
+      }
+
+      .vl2-landing .vl2-process li > span {
+        transition: transform .22s ease !important;
+      }
+
+      .vl2-landing .vl2-process li:hover > span {
+        transform: translateY(-3px) !important;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .vl2-landing *,
+        .vl2-landing *::before,
+        .vl2-landing *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      /* AGTRP090926-- */
+    </style>
   <section class="vl2-hero" aria-labelledby="vendor-home-title">
     <div class="vl2-hero-copy">
-      <span class="vl2-eyebrow">Welcome</span>
+      <span class="vl2-eyebrow">Vendor Portal</span>
       <h1 id="vendor-home-title">Welcome to<br />Vendor Onboarding</h1>
       <p>A secure and guided registration experience for vendors partnering with the Building Service 32BJ Benefit Funds.</p>
       <div class="vl2-actions">
